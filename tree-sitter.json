@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "mermaid",
@@ -9,6 +10,8 @@
         "mmd",
         "mermaid"
       ],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
       "injection-regex": "^(mermaid|mmd)$"
     }
   ],
@@ -18,15 +21,19 @@
     "description": "A tolerant Tree-sitter grammar for Mermaid diagrams.",
     "authors": [
       {
+        "name": "Stefan VanBuren",
+        "email": "stefan@vanburen.xyz"
+      },
+      {
         "name": "pappasam"
       }
     ],
     "links": {
-      "repository": "https://github.com/pappasam/tree-sitter-mermaid"
+      "repository": "https://github.com/stefanvanburen/tree-sitter-mermaid"
     }
   },
   "bindings": {
-    "c": true,
+    "c": false,
     "node": false,
     "rust": false,
     "python": false,
