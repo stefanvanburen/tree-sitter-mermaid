@@ -4,13 +4,15 @@ Highlight captures should describe Mermaid concepts consistently across diagram 
 
 ## Capture Contract
 
+Names come from [Neovim's list](https://neovim.io/doc/user/treesitter.html#treesitter-highlight-groups), so the same queries work there.
+
 - `@type`: diagram kinds and named model types, such as classes, ER entities, and states
 - `@keyword`: Mermaid commands, relationship words, block delimiters, and reserved options
 - `@variable`: user-defined instances or references, such as node IDs, actors, branches, and points
 - `@property`: property/config keys and member/property names
 - `@function`: callable members or callback-like names
 - `@label`: explicit labels or stable identifiers attached to edges, tasks, commits, or requirements
-- `@namespace`: grouping scopes, sections, and containers
+- `@module`: grouping scopes, sections, and containers
 - `@string`: labels, prose, quoted strings, and display text
 - `@string.special`: style values and other string-like values with special syntax
 - `@number`: numeric values, dates, durations, scores, and coordinates
@@ -20,7 +22,7 @@ Highlight captures should describe Mermaid concepts consistently across diagram 
 - `@attribute`: annotations, directives, icons, and metadata
 - `@tag`: inline HTML tags inside Mermaid labels
 - `@comment`: Mermaid comments and comment-like annotations
-- `@preproc`: frontmatter delimiters; frontmatter content is injected as YAML
+- `@keyword.directive`: frontmatter delimiters; frontmatter content is injected as YAML
 - `@punctuation.*`: delimiters, brackets, and special punctuation
 
 ## Guidelines

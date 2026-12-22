@@ -22,9 +22,9 @@
 
 (directive) @attribute
 
-(comment) @comment
+(comment) @comment @spell
 
-(frontmatter_delimiter) @preproc
+(frontmatter_delimiter) @keyword.directive
 
 [
   "direction"
@@ -73,7 +73,7 @@
   target: (identifier) @variable)
 
 (subgraph_statement
-  id: (identifier) @namespace)
+  id: (identifier) @module)
 
 (class_annotation
   ":::" @punctuation.special
@@ -182,22 +182,22 @@
 ] @keyword
 
 (architecture_group_statement
-  id: (identifier) @namespace)
+  id: (identifier) @module)
 
 (architecture_group_statement
-  parent: (identifier) @namespace)
+  parent: (identifier) @module)
 
 (architecture_service_statement
   id: (identifier) @variable)
 
 (architecture_service_statement
-  parent: (identifier) @namespace)
+  parent: (identifier) @module)
 
 (architecture_junction_statement
   id: (identifier) @variable)
 
 (architecture_junction_statement
-  parent: (identifier) @namespace)
+  parent: (identifier) @module)
 
 (architecture_edge_statement
   source: (identifier) @variable
@@ -304,7 +304,7 @@
 
 (class_namespace
   "namespace" @keyword
-  name: (identifier) @namespace)
+  name: (identifier) @module)
 
 (class_link_statement
   [
@@ -412,7 +412,7 @@
 (gantt_setting_value) @string.special
 
 (gantt_section_statement
-  name: (gantt_section_name) @namespace)
+  name: (gantt_section_name) @module)
 
 (gantt_task_statement
   [
@@ -463,7 +463,7 @@
     (identifier)
     (quoted_string)
   ] @label)
-  (#match? @_git_option_name "^(id|tag|parent)$"))
+  (#any-of? @_git_option_name "id" "tag" "parent"))
 
 ((git_option
   name: (git_option_name) @_git_option_name
@@ -487,7 +487,7 @@
   (#set! priority 110))
 
 (journey_section_statement
-  name: (journey_section_name) @namespace)
+  name: (journey_section_name) @module)
 
 (journey_task_statement
   label: (journey_task_label) @string)
@@ -713,7 +713,7 @@
     class_name: (identifier) @type))
 
 (timeline_section_statement
-  name: (timeline_section_name) @namespace)
+  name: (timeline_section_name) @module)
 
 (timeline_event_statement
   time: (timeline_time) @variable)
