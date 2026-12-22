@@ -14,6 +14,8 @@ const lineRemainderStatement = ($, keyword, fieldName = 'keyword') =>
   terminated($, field(fieldName, keyword), optional($._line_remainder));
 const bracketLabel = ($, labelRule) => seq('[', field('text', optional(labelRule)), ']');
 
+const edgeText = ($, textRule) => choice(alias($._quoted_label_text, $.label_text), alias(textRule, $.label_text_fragment));
+
 const SUPPORT = {
   baseline: 'baseline',
   structured: 'structured',
@@ -66,7 +68,7 @@ const diagramDefinitions = [
     name: 'flow',
     types: ['flowchart', 'flowchart-elk', 'flowchart-v2', 'graph'],
     header: {direction: true},
-    statements: ($) => [$.flow_statement],
+    statements: ($) => [$.flow_statement, alias($._bare_flow_node_statement, $.flow_node_statement)],
     topLevelStatements: ($) => [$.flow_statement],
   },
   {
@@ -311,7 +313,7 @@ module.exports = grammar({
   conflicts: ($) => [
     [$.event_modeling_statement, $.wardley_keyword_statement],
     [$.standalone_flow_node, $.flow_node],
-    [$.unknown_statement, $.flow_node],
+    [$.unknown_statement, $._flow_node_id],
   ],
 
   rules: {
@@ -608,15 +610,30 @@ module.exports = grammar({
     flow_edge_statement: ($) =>
       prec(PREC.flow_statement, seq(
         field('source', $.flow_node),
-        repeat1(seq(field('edge', $.flow_edge), field('target', $.flow_node))),
+        repeat(seq('&', field('source', $.flow_node))),
+        repeat1(seq(
+          field('edge', $.flow_edge),
+          field('target', $.flow_node),
+          repeat(seq('&', field('target', $.flow_node))),
+        )),
         $._terminator,
       )),
 
     flow_node_statement: ($) => prec(PREC.flow_statement, seq($.standalone_flow_node, $._terminator)),
 
+    // A node ID alone on its line. It is only a statement inside a flowchart:
+    // anywhere else, a single word is an unknown statement.
+    _bare_flow_node_statement: ($) =>
+      prec(PREC.flow_statement, seq(alias($._bare_flow_node, $.standalone_flow_node), $._terminator)),
+
+    _bare_flow_node: ($) => field('id', $._flow_node_id),
+
+    _flow_node_id: ($) =>
+      choice($.identifier, alias($._compound_identifier, $.identifier), alias($.number, $.identifier)),
+
     standalone_flow_node: ($) =>
       seq(
-        field('id', $.identifier),
+        field('id', $._flow_node_id),
         choice(
           field('shape', $.flow_shape),
           $.shape_data,
@@ -627,7 +644,7 @@ module.exports = grammar({
 
     flow_node: ($) =>
       seq(
-        field('id', $.identifier),
+        field('id', $._flow_node_id),
         optional(field('shape', $.flow_shape)),
         optional($.shape_data),
         optional($.class_annotation),
@@ -647,6 +664,7 @@ module.exports = grammar({
         $.lean_right_label,
         $.lean_left_label,
         $.double_circle_label,
+        $.asymmetric_label,
       ),
 
     square_label: ($) => bracketLabel($, $.label_text),
@@ -657,24 +675,57 @@ module.exports = grammar({
     cylinder_label: ($) => seq('[(', field('text', optional($.label_text)), ')]'),
     diamond_label: ($) => seq('{', field('text', optional($.label_text)), '}'),
     hexagon_label: ($) => seq('{{', field('text', optional($.label_text)), '}}'),
-    trapezoid_label: ($) => seq('[/', field('text', optional($.label_text)), '/]'),
-    lean_right_label: ($) => seq('[/', field('text', optional($.label_text)), '\\]'),
-    lean_left_label: ($) => seq('[\\', field('text', optional($.label_text)), '/]'),
+    trapezoid_label: ($) => seq('[/', field('text', optional(alias($._slanted_label_text, $.label_text))), '/]'),
+    lean_right_label: ($) => seq('[/', field('text', optional(alias($._slanted_label_text, $.label_text))), '\\]'),
+    lean_left_label: ($) => seq('[\\', field('text', optional(alias($._slanted_label_text, $.label_text))), choice('/]', '\\]')),
     double_circle_label: ($) => seq('(((', field('text', optional($.label_text)), ')))'),
+
+    asymmetric_label: ($) => seq('>', field('text', optional($.label_text)), ']'),
 
     flow_edge: ($) =>
       choice(
         seq(optional($.edge_id), field('operator', $.arrow), optional($.edge_label)),
-        seq(optional($.edge_id), field('operator', $.arrow_start), optional($.edge_label), field('operator_end', $.arrow)),
+        seq(optional($.edge_id), $._labeled_flow_edge),
       ),
 
     edge_id: ($) => seq(field('id', $.identifier), '@'),
 
     edge_label: ($) => seq('|', field('text', optional($.label_text)), '|'),
 
-    arrow_start: (_) => token(/[ox<]?(--+|==+|-?\.+)/),
+    // `A -- text --> B`. The text runs up to the next repeated `-`, repeated
+    // `=`, or `.-`, whichever matches the link's opening.
+    _labeled_flow_edge: ($) =>
+      choice(
+        seq(
+          field('operator', alias($._arrow_start_normal, $.arrow_start)),
+          alias($._edge_label_normal, $.edge_label),
+          field('operator_end', $.arrow),
+        ),
+        seq(
+          field('operator', alias($._arrow_start_thick, $.arrow_start)),
+          alias($._edge_label_thick, $.edge_label),
+          field('operator_end', $.arrow),
+        ),
+        seq(
+          field('operator', alias($._arrow_start_dotted, $.arrow_start)),
+          alias($._edge_label_dotted, $.edge_label),
+          field('operator_end', $.arrow),
+        ),
+      ),
 
-    arrow: (_) => token(/[ox<]?((--+|==+|-?\.+-)[-ox>]?|~~~+)/),
+    _arrow_start_normal: (_) => token(/[ox<]?--/),
+    _arrow_start_thick: (_) => token(/[ox<]?==/),
+    _arrow_start_dotted: (_) => token(/[ox<]?-\./),
+
+    _edge_label_normal: ($) => field('text', edgeText($, $._edge_text_normal)),
+    _edge_label_thick: ($) => field('text', edgeText($, $._edge_text_thick)),
+    _edge_label_dotted: ($) => field('text', edgeText($, $._edge_text_dotted)),
+
+    _edge_text_normal: (_) => token(prec(PREC.remainder, /[^\s"|-]([^\n\r-]|-[^\n\r-])*/)),
+    _edge_text_thick: (_) => token(prec(PREC.remainder, /[^\s"|=]([^\n\r=]|=[^\n\r=])*/)),
+    _edge_text_dotted: (_) => token(prec(PREC.remainder, /[^\s"|.]([^\n\r.]|\.[^\n\r.-])*/)),
+
+    arrow: (_) => token(/[ox<]?(--+[-ox>]|==+[=ox>]|-?\.+-[ox>]?)|~~~+/),
 
     class_annotation: ($) => seq(':::', field('name', $.identifier)),
 
@@ -1261,7 +1312,13 @@ module.exports = grammar({
     xychart_label: (_) => token(prec(PREC.remainder, /[A-Za-z0-9_&+#.*=-]+/)),
 
     unknown_statement: ($) =>
-      terminated($, optional($.indentation), repeat1(choice($.identifier, $.number, $.quoted_string, $.unknown_token))),
+      terminated($, optional($.indentation), repeat1(choice(
+        $.identifier,
+        $.number,
+        $.quoted_string,
+        $.unknown_token,
+        alias($._compound_identifier, $.unknown_token),
+      ))),
 
     identifier_list: ($) => seq($.identifier, repeat(seq(',', $.identifier))),
 
@@ -1273,13 +1330,37 @@ module.exports = grammar({
 
     quoted_string: (_) => token(choice(seq('"', /([^"\\]|\\.)*/, '"'), seq("'", /([^'\\]|\\.)*/, "'"))),
 
-    label_text: ($) => repeat1(choice($.html_tag, $.label_text_fragment)),
+    label_text: ($) =>
+      choice(
+        $._quoted_label_text,
+        repeat1(choice($.html_tag, $.label_text_fragment)),
+      ),
+
+    // Quotes allow brackets, semicolons, and line breaks in the text.
+    _quoted_label_text: ($) =>
+      seq('"', repeat(choice($.html_tag, alias($._quoted_label_text_fragment, $.label_text_fragment))), '"'),
+
+    _quoted_label_text_fragment: (_) => token(prec(PREC.remainder, /[^<"]+|</)),
+
+    // Text between slashes, where a slash only ends the label before `]`.
+    _slanted_label_text: ($) =>
+      choice(
+        $._quoted_label_text,
+        repeat1(choice($.html_tag, alias($._slanted_label_text_fragment, $.label_text_fragment))),
+      ),
+
+    _slanted_label_text_fragment: (_) =>
+      token(prec(PREC.remainder, /[^\s<"\[\](){}|;\/\\]([^<\[\](){}|\n\r;\/\\]|[\/\\][^\]\n\r])*|</)),
 
     html_tag: (_) => token(prec(1, /<\/?[A-Za-z][A-Za-z0-9-]*(?:[ \t\f]+[^<>\n\r;]*)?[ \t\f]*\/?>/)),
 
     label_text_fragment: (_) => token(prec(PREC.remainder, /[^<\]\)\}\|\n\r;]+|</)),
 
     identifier: (_) => token(/[A-Za-z_][A-Za-z0-9_]*/),
+
+    // An identifier that `identifier` does not cover: with inner dashes or dots,
+    // with letters outside ASCII, or starting with digits.
+    _compound_identifier: (_) => token(/([\p{L}_]|[0-9]+[\p{L}_])[\p{L}\p{N}_]*([.-][\p{L}\p{N}_]+)*/),
 
     number: (_) => token(/-?(0|[1-9][0-9]*)(\.[0-9]+)?/),
 

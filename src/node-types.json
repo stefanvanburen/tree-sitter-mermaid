@@ -377,6 +377,22 @@
     "fields": {}
   },
   {
+    "type": "asymmetric_label",
+    "named": true,
+    "fields": {
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "label_text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "baseline_diagram",
     "named": true,
     "fields": {},
@@ -1291,6 +1307,10 @@
           {
             "type": "label_text",
             "named": true
+          },
+          {
+            "type": "label_text_fragment",
+            "named": true
           }
         ]
       }
@@ -1698,6 +1718,10 @@
           "named": true
         },
         {
+          "type": "flow_node_statement",
+          "named": true
+        },
+        {
           "type": "flow_statement",
           "named": true
         },
@@ -1809,7 +1833,7 @@
         ]
       },
       "source": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -1893,6 +1917,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "asymmetric_label",
+          "named": true
+        },
         {
           "type": "circle_label",
           "named": true
@@ -2681,7 +2709,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "html_tag",
@@ -5498,6 +5526,10 @@
   },
   {
     "type": "#",
+    "named": false
+  },
+  {
+    "type": "&",
     "named": false
   },
   {

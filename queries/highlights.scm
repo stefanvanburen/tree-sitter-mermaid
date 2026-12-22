@@ -62,6 +62,8 @@
   operator_end: (arrow) @operator)
 (edge_id id: (identifier) @label)
 (edge_label text: (_) @string)
+(flow_edge_statement "&" @operator)
+(label_text "\"" @string)
 
 (shape_data) @attribute
 
