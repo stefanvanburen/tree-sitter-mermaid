@@ -1,0 +1,16 @@
+usecase-beta
+%% <- keyword
+  actor Customer("Customer")
+%% ^^^^^ keyword
+%%      ^^^^^^^^ variable
+  systemBoundary shop["Shop"]
+%% ^^^^^^^^^^^^^^ keyword
+%%               ^^^^ module
+  end
+%% ^^^ keyword
+  Customer -- places --> Checkout
+%% ^^^^^^^ variable
+%%         ^^ operator
+%%            ^^^^^^ string
+%%                   ^^^ operator
+%%                       ^^^^^^^^ variable

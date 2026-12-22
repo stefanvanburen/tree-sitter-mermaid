@@ -4,12 +4,19 @@
 
 ([
   (subgraph_block)
+  (agentflow_block)
+  (block_group)
+  (usecase_boundary)
   (sequence_block)
+  (c4_boundary)
   (class_block)
   (class_namespace)
   (state_block)
   (state_note_block)
   (er_entity_block)
+  (requirement_block)
+  (wardley_pipeline)
+  (zenuml_block)
 ] @indent.begin
   (#set! indent.immediate 1))
 
@@ -21,6 +28,8 @@
 ] @indent.branch
 
 [
+  (c4_boundary
+    "}" @indent.branch)
   (class_block
     "}" @indent.branch)
   (class_namespace
@@ -28,6 +37,12 @@
   (state_block
     "}" @indent.branch)
   (er_entity_block
+    "}" @indent.branch)
+  (requirement_block
+    "}" @indent.branch)
+  (wardley_pipeline
+    "}" @indent.branch)
+  (zenuml_block
     "}" @indent.branch)
 ]
 
@@ -38,6 +53,8 @@
 ] @indent.dedent
 
 [
+  (c4_boundary
+    "}" @indent.dedent)
   (class_block
     "}" @indent.dedent)
   (class_namespace
@@ -45,6 +62,12 @@
   (state_block
     "}" @indent.dedent)
   (er_entity_block
+    "}" @indent.dedent)
+  (requirement_block
+    "}" @indent.dedent)
+  (wardley_pipeline
+    "}" @indent.dedent)
+  (zenuml_block
     "}" @indent.dedent)
 ]
 

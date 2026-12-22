@@ -175,6 +175,7 @@ flowchart TD
       (subgraph_block
         (subgraph_statement
           (identifier))
+        (indentation)
         (flow_node_statement
           (standalone_flow_node
             (identifier)))
@@ -428,6 +429,7 @@ flowchart LR
               (lean_left_label
                 (label_text
                   (label_text_fragment)))))))
+      (indentation)
       (flow_statement
         (flow_node_statement
           (standalone_flow_node

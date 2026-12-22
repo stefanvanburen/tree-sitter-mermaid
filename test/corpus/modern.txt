@@ -90,7 +90,9 @@ checkout feature
       (architecture_statement
         (architecture_edge_statement
           source: (identifier)
-          edge: (architecture_arrow)
+          edge: (architecture_arrow
+            (architecture_port)
+            (architecture_port))
           target: (identifier)))))
   (diagram
     (pie_diagram
@@ -230,6 +232,7 @@ erDiagram
       (common_statement
         (title_statement
           (line_text)))
+      (indentation)
       (er_relationship_statement
         (identifier)
         (er_relationship_operator)
@@ -452,13 +455,15 @@ timeline
       (indentation)
       (timeline_statement
         (timeline_event_statement
-          (timeline_time)
+          (timeline_time
+            (identifier))
           (timeline_text
             (timeline_text_fragment))))
       (indentation)
       (timeline_statement
         (timeline_event_statement
-          (timeline_time)
+          (timeline_time
+            (identifier))
           (timeline_text
             (timeline_text_fragment)
             (html_tag)
@@ -905,12 +910,14 @@ quadrantChart
       (quadrant_section_statement
         (number)
         (quadrant_text))
+      (indentation)
       (quadrant_point_statement
         (quadrant_point_label
           (identifier)
           (identifier))
         (number)
         (number))
+      (indentation)
       (quadrant_point_statement
         (quadrant_point_label
           (identifier)

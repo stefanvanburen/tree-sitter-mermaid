@@ -1,0 +1,1270 @@
+================================================================================
+c4 boundaries and arguments
+================================================================================
+C4Context
+  title Banking
+  Enterprise_Boundary(b0, "Bank") {
+    Person(a, "Customer", $tags="v1")
+    System_Boundary(b1, "Core") {
+      SystemDb(db, "Ledger", "Stores, everything")
+    }
+  }
+  UpdateRelStyle(a, db, $offsetX="-40")
+
+---
+
+(source_file
+  (diagram
+    (c4_diagram
+      (c4_diagram_header
+        (diagram_type))
+      (common_statement
+        (title_statement
+          (line_text)))
+      (indentation)
+      (c4_boundary
+        (identifier)
+        (c4_argument_list
+          (identifier)
+          (quoted_string))
+        (indentation)
+        (c4_statement
+          (identifier)
+          (c4_argument_list
+            (identifier)
+            (quoted_string)
+            (c4_named_argument
+              (identifier)
+              (quoted_string))))
+        (indentation)
+        (c4_boundary
+          (identifier)
+          (c4_argument_list
+            (identifier)
+            (quoted_string))
+          (indentation)
+          (c4_statement
+            (identifier)
+            (c4_argument_list
+              (identifier)
+              (quoted_string)
+              (quoted_string)))
+          (indentation))
+        (indentation))
+      (indentation)
+      (c4_statement
+        (identifier)
+        (c4_argument_list
+          (identifier)
+          (identifier)
+          (c4_named_argument
+            (identifier)
+            (quoted_string)))))))
+
+================================================================================
+mindmap shapes, icons, and classes
+================================================================================
+mindmap
+  root((Center))
+    a[Square]
+    b(Rounded)
+    c))Bang((
+    d)Cloud(
+    e{{Hexagon}}
+    f["`**Bold** (text)
+    over lines`"]
+    :::urgent large
+    ::icon(fa fa-book)
+    Plain text
+
+---
+
+(source_file
+  (diagram
+    (mindmap_diagram
+      (mindmap_diagram_header
+        (diagram_type))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_root_keyword)
+          (mindmap_circle_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_square_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_round_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_bang_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_cloud_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_hexagon_label
+            (mindmap_label
+              (mindmap_label_fragment)))))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_id)
+          (mindmap_square_label
+            (mindmap_label
+              (quoted_string)))))
+      (mindmap_statement
+        (mindmap_class_statement
+          (mindmap_class_name)
+          (mindmap_class_name)))
+      (mindmap_statement
+        (mindmap_icon_statement
+          (mindmap_icon_marker)
+          (mindmap_icon_name)))
+      (mindmap_statement
+        (mindmap_node_statement
+          (mindmap_plain_label
+            (mindmap_label
+              (mindmap_label_fragment))))))))
+
+================================================================================
+kanban columns and tasks
+================================================================================
+kanban
+  Todo
+    [Create documentation]
+    docs[Write a post]@{ ticket: MC-2037, assigned: 'knsv' }
+  done[Done]
+
+---
+
+(source_file
+  (diagram
+    (kanban_diagram
+      (kanban_diagram_header
+        (diagram_type))
+      (kanban_item_statement
+        (mindmap_plain_label
+          (mindmap_label
+            (mindmap_label_fragment))))
+      (kanban_item_statement
+        (mindmap_id)
+        (mindmap_square_label
+          (mindmap_label
+            (mindmap_label_fragment))))
+      (kanban_item_statement
+        (mindmap_id)
+        (mindmap_square_label
+          (mindmap_label
+            (mindmap_label_fragment)))
+        (shape_data
+          (brace_text
+            (quoted_string))))
+      (kanban_item_statement
+        (mindmap_id)
+        (mindmap_square_label
+          (mindmap_label
+            (mindmap_label_fragment)))))))
+
+================================================================================
+pie title on the header line
+================================================================================
+pie showData title Pets
+  "Dogs" : 386
+
+---
+
+(source_file
+  (diagram
+    (pie_diagram
+      (pie_diagram_header
+        (diagram_type)
+        (title_statement
+          (line_text)))
+      (indentation)
+      (pie_statement
+        (quoted_string)
+        (number)))))
+
+================================================================================
+timeline periods
+================================================================================
+timeline LR
+  section 17th-20th century
+    Industry 1.0 : Water power : Steam at 10:30
+                 : Looms
+    2004
+
+---
+
+(source_file
+  (diagram
+    (timeline_diagram
+      (timeline_diagram_header
+        (diagram_type)
+        (direction))
+      (timeline_statement
+        (timeline_section_statement
+          (timeline_section_name)))
+      (indentation)
+      (timeline_statement
+        (timeline_event_statement
+          (timeline_time
+            (identifier))
+          (timeline_text
+            (timeline_text_fragment))
+          (timeline_text
+            (timeline_text_fragment))))
+      (indentation)
+      (timeline_statement
+        (timeline_event_statement
+          (timeline_text
+            (timeline_text_fragment))))
+      (indentation)
+      (timeline_statement
+        (timeline_event_statement
+          (timeline_time))))))
+
+================================================================================
+quadrant point styles
+================================================================================
+quadrantChart
+  Campaign B2:::class1: [0.8, 0.1] color: #ff3300, radius: 10
+  "Quoted: point": [0.1, 0.2]
+  classDef class1 color: #109060
+
+---
+
+(source_file
+  (diagram
+    (quadrant_diagram
+      (quadrant_diagram_header
+        (diagram_type))
+      (indentation)
+      (quadrant_point_statement
+        (quadrant_point_label
+          (identifier)
+          (identifier))
+        (class_annotation
+          (identifier))
+        (number)
+        (number)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))
+          (style_property
+            (style_property_name)
+            (style_value))))
+      (indentation)
+      (quadrant_point_statement
+        (quadrant_point_label
+          (quoted_string))
+        (number)
+        (number))
+      (class_def_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+================================================================================
+requirement names and styles
+================================================================================
+requirementDiagram
+  direction LR
+  requirement "test req":::important {
+    id: 1
+  }
+  "test req" - contains -> other
+  style other fill:#f9f
+
+---
+
+(source_file
+  (diagram
+    (requirement_diagram
+      (requirement_diagram_header
+        (diagram_type))
+      (indentation)
+      (flow_direction_statement
+        (direction))
+      (requirement_statement
+        (requirement_block
+          (requirement_kind)
+          (quoted_string)
+          (class_annotation
+            (identifier))
+          (indentation)
+          (requirement_property_statement
+            (requirement_property_name)
+            (requirement_id))
+          (indentation)))
+      (indentation)
+      (requirement_statement
+        (requirement_relationship_statement
+          (quoted_string)
+          (requirement_relationship_operator)
+          (requirement_relationship_type)
+          (requirement_relationship_operator)
+          (identifier)))
+      (style_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+================================================================================
+cynefin items
+================================================================================
+cynefin-beta
+  complex
+    "Run chaos experiment"
+  complex --> clear : "Learned"
+
+---
+
+(source_file
+  (diagram
+    (cynefin_diagram
+      (cynefin_diagram_header
+        (diagram_type))
+      (cynefin_statement
+        (cynefin_domain))
+      (indentation)
+      (cynefin_statement
+        (quoted_string))
+      (cynefin_statement
+        (cynefin_domain)
+        (cynefin_domain)
+        (quoted_string)))))
+
+================================================================================
+architecture edges
+================================================================================
+architecture-beta
+  db:L -- R:server
+  a{group}:B --> T:b{group}
+  a:R -[Reads]-> L:b
+
+---
+
+(source_file
+  (diagram
+    (architecture_diagram
+      (architecture_diagram_header
+        (diagram_type))
+      (indentation)
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_port))
+          (identifier)))
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_group_marker)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_port))
+          (identifier)
+          (architecture_group_marker)))
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_title
+              (label_text
+                (label_text_fragment)))
+            (architecture_port))
+          (identifier))))))
+
+================================================================================
+treemap items
+================================================================================
+treemap-beta
+"Main"
+    "A": 20:::important
+    "B":::important
+classDef important fill:#f96
+
+---
+
+(source_file
+  (diagram
+    (treemap_diagram
+      (treemap_diagram_header
+        (diagram_type))
+      (treemap_item_statement
+        (quoted_string))
+      (indentation)
+      (treemap_item_statement
+        (quoted_string)
+        (number)
+        (class_annotation
+          (identifier)))
+      (indentation)
+      (treemap_item_statement
+        (quoted_string)
+        (class_annotation
+          (identifier)))
+      (class_def_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+================================================================================
+tree names
+================================================================================
+treeView-beta
+├── src/
+│   ├── App.tsx :::highlight icon(logos:react) ## main component
+│   └── title.txt
+└── read me.md
+
+---
+
+(source_file
+  (diagram
+    (tree_diagram
+      (tree_diagram_header
+        (diagram_type))
+      (tree_statement
+        (tree_item_statement
+          (tree_branch)
+          (tree_name)))
+      (tree_statement
+        (tree_item_statement
+          (tree_branch)
+          (tree_name)
+          (class_annotation
+            (identifier))
+          (tree_icon_annotation)
+          (tree_description_annotation)))
+      (tree_statement
+        (tree_item_statement
+          (tree_branch)
+          (tree_name)))
+      (tree_statement
+        (tree_item_statement
+          (tree_branch)
+          (tree_name))))))
+
+================================================================================
+venn sets
+================================================================================
+venn-beta
+  set A["Alpha"]:20
+    text A1["React"]
+  set B
+  union A,B["AB"]:3
+  text A,B shared
+  style A,B fill:rgba(255, 0, 0, 0.5), color:#333
+
+---
+
+(source_file
+  (diagram
+    (venn_diagram
+      (venn_diagram_header
+        (diagram_type))
+      (venn_set_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment)))
+        (number))
+      (venn_text_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment))))
+      (venn_set_statement
+        (identifier))
+      (venn_union_statement
+        (identifier)
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment)))
+        (number))
+      (venn_text_statement
+        (identifier)
+        (identifier)
+        (identifier))
+      (style_statement
+        (identifier)
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+================================================================================
+swimlane
+================================================================================
+swimlane-beta LR
+  subgraph Customer
+    request[Request]
+  end
+
+---
+
+(source_file
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (subgraph_block
+        (subgraph_statement
+          (identifier))
+        (flow_statement
+          (flow_node_statement
+            (standalone_flow_node
+              (identifier)
+              (flow_shape
+                (square_label
+                  (label_text
+                    (label_text_fragment)))))))
+        (indentation)
+        (end_statement)))))
+
+==================
+agentflow blocks and connectors
+==================
+
+agentflow-beta TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    changes --> lint
+  end
+  global
+    corpus["Shared corpus"]
+  end
+  connector github["GitHub API"]
+  reviewer -- yes --> corpus
+
+---
+
+(source_file
+  (diagram
+    (agentflow_diagram
+      (agentflow_diagram_header
+        (diagram_type)
+        (direction))
+      (agentflow_block
+        (agentflow_flow_statement
+          (identifier)
+          (square_label
+            (label_text
+              (label_text_fragment))))
+        (flow_statement
+          (flow_node_statement
+            (standalone_flow_node
+              (identifier)
+              (flow_shape
+                (square_label
+                  (label_text
+                    (label_text_fragment))))
+              (shape_data
+                (brace_text)))))
+        (flow_statement
+          (flow_edge_statement
+            (flow_node
+              (identifier))
+            (flow_edge
+              (arrow))
+            (flow_node
+              (identifier))))
+        (indentation)
+        (end_statement))
+      (indentation)
+      (agentflow_block
+        (agentflow_global_statement)
+        (flow_statement
+          (flow_node_statement
+            (standalone_flow_node
+              (identifier)
+              (flow_shape
+                (square_label
+                  (label_text
+                    (label_text_fragment)))))))
+        (indentation)
+        (end_statement))
+      (agentflow_connector_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow_start)
+            (edge_label
+              (label_text_fragment))
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+block rows, groups, and arrows
+==================
+
+block
+  columns 3
+  a["A label"] b:2 space:3 c
+  arrow<["Yes"]>(right, down)
+  block:group:2
+    columns auto
+    h i
+  end
+  block
+    j
+  end
+  a -- "X" --> b
+  style a fill:#969
+
+---
+
+(source_file
+  (diagram
+    (block_diagram
+      (block_diagram_header
+        (diagram_type))
+      (block_columns_statement
+        (number))
+      (block_row_statement
+        (block_node
+          (identifier)
+          (flow_shape
+            (square_label
+              (label_text
+                (label_text_fragment)))))
+        (block_node
+          (identifier)
+          (number))
+        (block_space
+          (number))
+        (block_node
+          (identifier)))
+      (block_row_statement
+        (block_node
+          (identifier)
+          (block_arrow
+            (label_text
+              (label_text_fragment))
+            (block_arrow_direction)
+            (block_arrow_direction))))
+      (block_group
+        (block_group_statement
+          (block_node
+            (identifier)
+            (number)))
+        (block_columns_statement)
+        (indentation)
+        (block_row_statement
+          (block_node
+            (identifier))
+          (block_node
+            (identifier)))
+        (indentation)
+        (end_statement))
+      (block_group
+        (block_group_statement)
+        (indentation)
+        (block_row_statement
+          (block_node
+            (identifier)))
+        (indentation)
+        (end_statement))
+      (block_row_statement
+        (block_node
+          (identifier))
+        (flow_edge
+          (arrow_start)
+          (edge_label
+            (label_text
+              (label_text_fragment)))
+          (arrow))
+        (block_node
+          (identifier)))
+      (style_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+==================
+event modeling frames, data, and steps
+==================
+
+eventmodeling
+  tf 01 ui CartUI
+  tf 02 cmd AddItem [[AddItem01]]
+  rf 03 evt Cart.ItemAdded { sku: "A-1" }
+  tf 04 rmo CartItems ->> 02 ->> 03
+  data AddItem01 `json` {
+    item: { sku: "A-1" }
+}
+  entity Cart
+  gwt 03 given evt CartCreated
+  when cmd AddItem
+  then evt ItemAdded
+
+---
+
+(source_file
+  (diagram
+    (event_modeling_diagram
+      (event_modeling_diagram_header
+        (diagram_type))
+      (event_modeling_frame_statement
+        (event_modeling_frame)
+        (event_modeling_type)
+        (event_modeling_name
+          (identifier)))
+      (event_modeling_frame_statement
+        (event_modeling_frame)
+        (event_modeling_type)
+        (event_modeling_name
+          (identifier))
+        (identifier))
+      (event_modeling_frame_statement
+        (event_modeling_frame)
+        (event_modeling_type)
+        (event_modeling_name
+          (identifier)
+          (identifier))
+        (brace_text
+          (quoted_string)))
+      (event_modeling_frame_statement
+        (event_modeling_frame)
+        (event_modeling_type)
+        (event_modeling_name
+          (identifier))
+        (event_modeling_frame)
+        (event_modeling_frame))
+      (indentation)
+      (event_modeling_data_statement
+        (identifier)
+        (event_modeling_data_type)
+        (brace_text
+          (quoted_string)))
+      (indentation)
+      (event_modeling_entity_statement
+        (event_modeling_name
+          (identifier)))
+      (indentation)
+      (event_modeling_gwt_statement
+        (event_modeling_frame)
+        (event_modeling_gwt_step)
+        (event_modeling_gwt_step
+          (event_modeling_type)
+          (event_modeling_name
+            (identifier))))
+      (event_modeling_gwt_step_statement
+        (event_modeling_gwt_step)
+        (event_modeling_gwt_step
+          (event_modeling_type)
+          (event_modeling_name
+            (identifier))))
+      (event_modeling_gwt_step_statement
+        (event_modeling_gwt_step)
+        (event_modeling_gwt_step
+          (event_modeling_type)
+          (event_modeling_name
+            (identifier)))))))
+
+==================
+railroad functions
+==================
+
+railroad-beta
+expression = sequence(
+    nonterminal("term"),
+    zeroOrMore(terminal("+"))
+) ;
+
+---
+
+(source_file
+  (diagram
+    (railroad_diagram
+      (railroad_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (railroad_function)
+        (railroad_function)
+        (quoted_string)
+        (railroad_function)
+        (railroad_function)
+        (quoted_string)))))
+
+==================
+railroad grammars
+==================
+
+railroad-abnf-beta
+local-part = 1*( ALPHA / "." ) %x41-5A ;
+railroad-ebnf-beta
+(* a number *)
+number = sign? { digit+ }
+  | ? any number ? ;
+railroad-peg-beta
+Identifier <- !Keyword Letter* / . ;
+
+---
+
+(source_file
+  (diagram
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (number)
+        (railroad_operator)
+        (identifier)
+        (railroad_operator)
+        (quoted_string)
+        (railroad_code))))
+  (diagram
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (comment)
+      (railroad_rule
+        (identifier)
+        (identifier)
+        (railroad_operator)
+        (identifier)
+        (railroad_operator)
+        (railroad_operator)
+        (railroad_special))))
+  (diagram
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (railroad_operator)
+        (identifier)
+        (identifier)
+        (railroad_operator)
+        (railroad_operator)
+        (railroad_operator)))))
+
+==================
+usecase actors, relationships, and boundaries
+==================
+
+usecase-beta
+  direction LR
+  actor Agent("Sales agent")@{ business: true } <<Employee>>:::staff
+  systemBoundary shop["Shop"]
+    Checkout("Place order")
+    "Reset password"
+  end
+  Agent -- files R&D report --> Checkout
+  Agent -- Checkout
+  Agent opens@--> Checkout
+  Checkout ..> : include Payment
+  json Payload@{ "a": { "b": [1] } }:::data
+  note for Checkout "Requires a session"
+  class Agent,Checkout staff,data
+
+---
+
+(source_file
+  (diagram
+    (usecase_diagram
+      (usecase_diagram_header
+        (diagram_type))
+      (indentation)
+      (flow_direction_statement
+        (direction))
+      (usecase_actor_statement
+        (identifier)
+        (round_label
+          (label_text
+            (label_text_fragment)))
+        (shape_data
+          (brace_text))
+        (usecase_stereotype)
+        (class_annotation
+          (identifier)))
+      (usecase_boundary
+        (usecase_boundary_statement
+          (usecase_node
+            (identifier)
+            (square_label
+              (label_text
+                (label_text_fragment)))))
+        (indentation)
+        (usecase_statement
+          (usecase_node
+            (identifier)
+            (round_label
+              (label_text
+                (label_text_fragment)))))
+        (indentation)
+        (usecase_statement
+          (usecase_node
+            (quoted_string)))
+        (indentation)
+        (end_statement))
+      (indentation)
+      (usecase_relationship_statement
+        (usecase_node
+          (identifier))
+        (usecase_arrow)
+        (usecase_edge_text
+          (identifier)
+          (identifier)
+          (identifier))
+        (usecase_arrow)
+        (usecase_node
+          (identifier)))
+      (indentation)
+      (usecase_relationship_statement
+        (usecase_node
+          (identifier))
+        (usecase_arrow)
+        (usecase_node
+          (identifier)))
+      (indentation)
+      (usecase_relationship_statement
+        (usecase_node
+          (identifier))
+        (edge_id
+          (identifier))
+        (usecase_arrow)
+        (usecase_node
+          (identifier)))
+      (indentation)
+      (usecase_relationship_statement
+        (usecase_node
+          (identifier))
+        (usecase_arrow)
+        (usecase_node
+          (identifier)))
+      (indentation)
+      (usecase_json_statement
+        (identifier)
+        (brace_text
+          (quoted_string)
+          (quoted_string))
+        (class_annotation
+          (identifier)))
+      (indentation)
+      (usecase_note_statement
+        (identifier)
+        (quoted_string))
+      (class_statement
+        (identifier_list
+          (identifier)
+          (identifier))
+        (identifier)
+        (identifier)))))
+
+==================
+wardley map statements
+==================
+
+wardley-beta
+  size [1100, 800]
+  evolution Genesis@0.25 -> Custom / Emerging
+  anchor Customer [0.95, 0.63]
+  component real-time feed [0.5, 0.6] label [-50, 10] (buy) (inertia) %% soon
+  Customer -> real-time feed
+  Customer +'backup'> "Web App"; fallback
+  evolve real-time feed 0.75
+  pipeline Customer {
+    component "SQL DB" [0.50]
+  }
+  note "Risky" [0.4, 0.35]
+  annotation 1,[0.6, 0.65] "Critical"
+  accelerator AI [0.5, 0.25]
+
+---
+
+(source_file
+  (diagram
+    (wardley_diagram
+      (wardley_diagram_header
+        (diagram_type))
+      (wardley_statement
+        (wardley_size_statement
+          (wardley_coordinates
+            (number)
+            (number))))
+      (indentation)
+      (wardley_statement
+        (wardley_evolution_statement
+          (wardley_stage
+            (wardley_name
+              (identifier))
+            (number))
+          (wardley_stage
+            (wardley_name
+              (identifier))
+            (wardley_name
+              (identifier)))))
+      (wardley_statement
+        (wardley_component_statement
+          (wardley_name
+            (identifier))
+          (wardley_coordinates
+            (number)
+            (number))))
+      (wardley_statement
+        (wardley_component_statement
+          (wardley_name
+            (identifier)
+            (identifier))
+          (wardley_coordinates
+            (number)
+            (number))
+          (wardley_coordinates
+            (number)
+            (number))
+          (wardley_strategy)
+          (wardley_strategy))
+        (comment))
+      (indentation)
+      (wardley_statement
+        (wardley_link_statement
+          (wardley_name
+            (identifier))
+          (wardley_arrow)
+          (wardley_name
+            (identifier)
+            (identifier))))
+      (indentation)
+      (wardley_statement
+        (wardley_link_statement
+          (wardley_name
+            (identifier))
+          (wardley_arrow)
+          (wardley_name
+            (quoted_string))
+          (wardley_link_label)))
+      (indentation)
+      (wardley_statement
+        (wardley_evolve_statement
+          (wardley_name
+            (identifier)
+            (identifier))
+          (number)))
+      (wardley_statement
+        (wardley_pipeline
+          (wardley_name
+            (identifier))
+          (indentation)
+          (wardley_component_statement
+            (wardley_name
+              (quoted_string))
+            (wardley_coordinates
+              (number)))
+          (indentation)))
+      (indentation)
+      (wardley_statement
+        (wardley_note_statement
+          (quoted_string)
+          (wardley_coordinates
+            (number)
+            (number))))
+      (wardley_statement
+        (wardley_annotation_statement
+          (number)
+          (wardley_coordinates
+            (number)
+            (number))
+          (quoted_string)))
+      (wardley_statement
+        (wardley_force_statement
+          (wardley_name
+            (identifier))
+          (wardley_coordinates
+            (number)
+            (number)))))))
+
+==================
+zenuml messages, calls, and fragments
+==================
+
+zenuml
+  @Actor Client
+  A as Alice
+  Client->A: Hello there, how are you?
+  Client->A.method(x, y()) {
+    // a comment
+    Item i = B.find("a")
+    if(i) {
+      return i
+    } else {
+      @return
+      A->Client: none
+    }
+  }
+  new C(1)
+
+---
+
+(source_file
+  (diagram
+    (zenuml_diagram
+      (zenuml_diagram_header
+        (diagram_type))
+      (indentation)
+      (zenuml_participant_statement
+        (zenuml_annotation)
+        (identifier))
+      (indentation)
+      (zenuml_participant_statement
+        (identifier)
+        (identifier))
+      (indentation)
+      (zenuml_message_statement
+        (identifier)
+        (identifier)
+        (line_text))
+      (indentation)
+      (zenuml_call_statement
+        (identifier)
+        (identifier)
+        (identifier)
+        (zenuml_arguments
+          (zenuml_arguments))
+        (zenuml_block
+          (indentation)
+          (comment)
+          (indentation)
+          (zenuml_call_statement
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (zenuml_arguments
+              (quoted_string)))
+          (indentation)
+          (zenuml_fragment_statement
+            (zenuml_fragment
+              (zenuml_fragment_keyword)
+              (zenuml_arguments)
+              (zenuml_block
+                (indentation)
+                (zenuml_return_statement
+                  (line_text))
+                (indentation)))
+            (zenuml_fragment
+              (zenuml_fragment_keyword)
+              (zenuml_block
+                (indentation)
+                (zenuml_return_statement)
+                (indentation)
+                (zenuml_message_statement
+                  (identifier)
+                  (identifier)
+                  (line_text))
+                (indentation))))
+          (indentation)))
+      (indentation)
+      (zenuml_call_statement
+        (identifier)
+        (zenuml_arguments)))))
+
+==================
+node names that start with a diagram type
+==================
+
+flowchart LR
+  pieNode --> graphX
+  infoBox[hi]
+  blockA --> kanban_1
+
+---
+
+(source_file
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier))))
+      (flow_statement
+        (flow_node_statement
+          (standalone_flow_node
+            (identifier)
+            (flow_shape
+              (square_label
+                (label_text
+                  (label_text_fragment)))))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+comments after statements
+==================
+
+stateDiagram-v2
+  a --> b %% why
+  b --> c
+
+---
+
+(source_file
+  (diagram
+    (state_diagram
+      (state_diagram_header
+        (diagram_type))
+      (state_transition_statement
+        (identifier)
+        (state_arrow)
+        (identifier)
+        (comment))
+      (state_transition_statement
+        (identifier)
+        (state_arrow)
+        (identifier)))))

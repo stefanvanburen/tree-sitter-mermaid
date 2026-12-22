@@ -2,7 +2,7 @@
 
 Usage: check-docs.py DOCS_DIR
 
-Only covers the diagram types that the grammar supports in full.
+Skips blocks that do not start with a diagram type, such as fragments.
 """
 
 import pathlib
@@ -12,26 +12,56 @@ import sys
 import tempfile
 
 TYPES = {
+    "C4Component",
+    "C4Container",
+    "C4Context",
+    "C4Deployment",
+    "C4Dynamic",
+    "agentflow-beta",
+    "architecture-beta",
+    "block",
     "classDiagram",
+    "cynefin-beta",
     "erDiagram",
+    "eventmodeling",
     "flowchart",
     "gantt",
     "gitGraph",
     "graph",
     "ishikawa-beta",
     "journey",
+    "kanban",
+    "mindmap",
     "packet",
+    "pie",
+    "quadrantChart",
     "radar-beta",
+    "railroad-abnf-beta",
+    "railroad-beta",
+    "railroad-ebnf-beta",
+    "railroad-peg-beta",
+    "requirementDiagram",
     "sankey",
     "sequenceDiagram",
     "stateDiagram",
     "stateDiagram-v2",
+    "swimlane-beta",
+    "timeline",
+    "treeView-beta",
+    "treemap-beta",
+    "usecase-beta",
+    "venn-beta",
+    "wardley-beta",
     "xychart",
     "xychart-beta",
+    "zenuml",
 }
 
-# Diagrams that Mermaid rejects too, by file and line.
-INVALID = {"8.6.0_docs.md:82"}
+# Diagrams with mistakes in them, by file and line.
+INVALID = {
+    "8.6.0_docs.md:82",  # an arrow without a target
+    "block.md:489",  # `fill#969`
+}
 
 FENCE = re.compile(r"^([ \t]*)```mermaid(?:-example)?[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
 PREAMBLE = re.compile(r"\s*(?:---\n.*?\n\s*---\n|%%\{.*?\}%%|%%[^\n]*\n)", re.S)

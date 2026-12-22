@@ -33,6 +33,7 @@ erDiagram
       (indentation)
       (flow_direction_statement
         (direction))
+      (indentation)
       (er_entity_statement
         (identifier))
       (indentation)
@@ -78,6 +79,7 @@ erDiagram
         (indentation)
         (comment)
         (indentation))
+      (indentation)
       (er_entity_block
         (identifier)
         (class_annotation
@@ -131,6 +133,7 @@ erDiagram
     (er_diagram
       (er_diagram_header
         (diagram_type))
+      (indentation)
       (er_relationship_statement
         (identifier)
         (class_annotation
@@ -146,6 +149,7 @@ erDiagram
         (class_annotation
           (identifier))
         (er_relationship_text))
+      (indentation)
       (er_relationship_statement
         (identifier)
         (er_cardinality)

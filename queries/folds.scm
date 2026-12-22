@@ -1,10 +1,17 @@
 [
   (diagram)
   (subgraph_block)
+  (agentflow_block)
+  (block_group)
+  (usecase_boundary)
   (sequence_block)
+  (c4_boundary)
   (class_block)
   (class_namespace)
   (state_block)
   (state_note_block)
   (er_entity_block)
+  (requirement_block)
+  (wardley_pipeline)
+  (zenuml_block)
 ] @fold

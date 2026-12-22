@@ -1,6 +1,7 @@
 %% Mermaid highlighting sample suite.
 %% Covers every diagram type listed in grammar.js.
-%% This file is tuned for this repository's tolerant grammar.
+%% Diagrams of free text come last, each before a hyphenated type: a one-word
+%% header would read as more text.
 
 ---
 title: Highlighting Samples
@@ -19,54 +20,52 @@ architecture-beta
   web:R -[SQL queries]-> L:db
 
 block
-  title Block Diagram
   columns 3
-  Frontend
-  Backend
+  Frontend space Backend
   Database
+  block:workers:2
+    columns 2
+    Mail Reports
+  end
   Frontend --> Backend
-  Backend --> Database
-
-block-beta
-  title Block Beta Diagram
-  columns 4
-  User
-  API
-  Queue
-  API --> Queue
+  Backend -- "reads" --> Database
 
 c4
   title C4 Landscape
-  Person customer Customer
-  System web WebApp
-  Rel customer web Browses
+  Person(customer, "Customer")
+  System(web, "Web App")
+  Rel(customer, web, "Browses")
 
 C4Component
   title Component View
-  Component router Router
-  Component worker Worker
-  Rel router worker QueuesWork
+  Component(router, "Router", "Go")
+  Component(worker, "Worker", "Go", $tags="v1")
+  Rel(router, worker, "Queues work")
 
 C4Container
   title Container View
-  Container ui ReactApp
-  Container api GoService
-  ContainerDb database PostgreSQL
-  ui --> api
-  api --> database
+  System_Boundary(shop, "Shop") {
+    Container(ui, "Web App", "React")
+    Container(api, "API", "Go")
+    ContainerDb(database, "Database", "PostgreSQL")
+  }
+  Rel(ui, api, "Calls", "HTTPS")
+  Rel(api, database, "Reads and writes")
 
 C4Context
   title Context View
-  Person admin Admin
-  System portal Portal
-  SystemExt mail EmailProvider
-  portal --> mail
+  Person(admin, "Admin")
+  System(portal, "Portal")
+  System_Ext(mail, "Email Provider")
+  Rel(portal, mail, "Sends")
 
 C4Deployment
   title Deployment View
-  DeploymentNode cloud Cloud
-  DeploymentNode cluster Cluster
-  Container api Service
+  Deployment_Node(cloud, "Cloud") {
+    Deployment_Node(cluster, "Cluster") {
+      Container(api, "Service")
+    }
+  }
 
 classDiagram
   note "From Duck till Zebra"
@@ -111,12 +110,13 @@ erDiagram
   DELIVERY
 
 eventmodeling
-  title Event Model
-  entity User
-  data Profile
-  gwt Given registered user
-  tf Login flow
-  note Capture failed attempts
+  tf 01 ui CartUI
+  tf 02 cmd AddItem [[Item01]]
+  tf 03 evt Cart.ItemAdded { sku: string }
+  rf 04 rmo CartItems ->> 03
+  data Item01 {
+    sku: "A-1"
+}
 
 flowchart TD
   subgraph ingress[Ingress]
@@ -131,7 +131,7 @@ flowchart TD
   App e1@--> Event@{ shape: bpmn-start }
   e1@{ step: 1 }
   Payload@{
-    shape: rect,
+    shape: rect
     label: "JSON { payload }"
   }
 
@@ -188,44 +188,10 @@ info
 journey
   title Checkout Journey
   section Browse
-  Find product 5 Customer
+    Find product: 5: Customer
   section Buy
-  Pay 3 Customer Gateway
-  Confirm 4 Customer
-
-kanban
-  todo Todo
-  task1 WriteExamples
-  doing Doing
-  task2 CheckHighlights
-  done Done
-  task3 GenerateParser
-
-kanban-beta
-  todo Todo
-  docs Docs
-  review Review
-  syntax SyntaxCaptures
-  done Done
-  tests Tests
-
-mindmap
-  root((mindmap))
-    Origins
-      Long history
-      ::icon(fa fa-book)
-      Popularisation
-        British popular psychology author Tony Buzan
-    Research
-      On effectiveness<br/>and features
-      On Automatic creation
-        Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
-    Tools
-      Pen and paper
-      Mermaid
+    Pay: 3: Customer, Gateway
+    Confirm: 4: Customer
 
 packet
   0-3: "Version"
@@ -233,12 +199,6 @@ packet
   8-15: "Flags"
   16-31: "Length"
   +32: "Payload"
-
-packet-beta
-  0-7: "Header"
-  8-15: "Command"
-  16-31: "Checksum"
-  +32: "Body"
 
 pie showData
   title Traffic Split
@@ -395,14 +355,6 @@ timeline
     2200 BC : The last major building works are completed at Stonehenge.<br> People now bury their dead in stone circles.
             : The first metal objects are made in Britain.Some other nice things happen. it is a good time to be alive.
 
-treeView-beta
-  "Project"
-  "grammar.js":::source
-  "queries"
-  "highlights.scm":::query
-  "examples"
-  "all-diagram-types.mmd":::sample
-
 treemap
   title Repository Focus
   "grammar": 45
@@ -410,23 +362,15 @@ treemap
   "tests": 15
   "examples": 10
 
-treemap-beta
-  title Highlight Captures
-  "keywords": 18
-  "strings": 22
-  "variables": 16
-  "operators": 10
-  "tags": 4
-
 wardley-beta
   title Wardley Map
   anchor User [0.95, 0.63]
-  component Portal [0.82, 0.55]
+  component Customer Portal [0.82, 0.55]
   component API [0.68, 0.42]
   component Database [0.45, 0.25]
-  User->Portal
-  Portal->API
-  API->Database
+  User -> Customer Portal
+  Customer Portal -> API
+  API -> Database
   evolve API 0.72
 
 xychart-beta
@@ -443,10 +387,13 @@ xychart horizontal
 
 zenuml
   title Login
-  Browser API POST login
-  API Auth validate credentials
-  Auth API token
-  API Browser OK
+  Browser->API: POST login
+  API.validate(credentials) {
+    token = Auth.issue()
+    if(token) {
+      return token
+    }
+  }
 
 agentflow-beta TB
   flow reviewer[Review Agent]
@@ -460,6 +407,73 @@ C4Dynamic
   System(shop, "Shop")
   Rel(customer, shop, "Orders")
 
+railroad-beta
+  greeting = sequence(terminal("hello"), optional(nonterminal("name"))) ;
+
+railroad-abnf-beta
+  word = 1*ALPHA ;
+
+railroad-ebnf-beta
+  word = "hello" ;
+
+railroad-peg-beta
+  word <- "hello" / !digit letter+ ;
+
+swimlane-beta LR
+  subgraph Customer
+    Browse[Browse catalogue]
+    Pay[Pay]
+  end
+  Browse --> Pay
+
+usecase-beta
+  actor customer
+  order[Place order]
+  customer --> order
+
+kanban
+  todo[Todo]
+    task1[Write examples]
+  doing[Doing]
+    task2[Check highlights]@{ assigned: 'sam', priority: 'High' }
+  done[Done]
+    task3[Generate parser]
+
+kanban-beta
+  todo[Todo]
+    docs[Docs]
+
+block-beta
+  columns 4
+  User
+  API
+  Queue
+  API --> Queue
+
+mindmap
+  root((mindmap))
+    Origins
+      Long history
+      ::icon(fa fa-book)
+      Popularisation
+        British popular psychology author Tony Buzan
+    Research
+      On effectiveness<br/>and features
+      On Automatic creation
+        Uses
+            Creative techniques
+            Strategic planning
+            Argument mapping
+    Tools
+      Pen and paper
+      Mermaid
+
+treeView-beta
+  "Project"
+    "grammar.js"
+    "queries"
+      "highlights.scm"
+
 ishikawa
   Blurry Photo
     Equipment
@@ -472,36 +486,26 @@ ishikawa-beta
     Dependencies
       Too many packages
 
-railroad-beta
-  diagram Main = Terminal("hello")
-
-railroad-abnf-beta
-  word = 1*ALPHA
-
-railroad-ebnf-beta
-  word = "hello" ;
-
-railroad-peg-beta
-  word <- 'hello'
+treemap-beta
+  title Highlight Captures
+  "keywords": 18
+  "strings": 22
+  "variables": 16
+  "operators": 10
+  "tags": 4
 
 sankey
-  Electricity grid,Heating,12.5
-  "Solar, wind","Building ""A""",25
+Electricity grid,Heating,12.5
+"Solar, wind","Building ""A""",25
 
 sankey-beta
   Gas,Heat,10
 
-swimlane-beta LR
-  subgraph Customer
-    Browse[Browse catalogue]
-    Pay[Pay]
-  end
-  Browse --> Pay
-
-usecase-beta
-  actor customer
-  usecase order[Place order]
-  customer --> order
+packet-beta
+  0-7: "Header"
+  8-15: "Command"
+  16-31: "Checksum"
+  +32: "Body"
 
 venn-beta
   set A[Readers]

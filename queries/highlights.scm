@@ -220,6 +220,32 @@
 
 (ishikawa_label) @string
 
+(c4_statement
+  function: (identifier) @function)
+
+(c4_boundary
+  function: (identifier) @function)
+
+(c4_argument_list
+  (identifier) @variable)
+
+(c4_argument_list
+  (number) @number)
+
+(c4_argument_list
+  (quoted_string) @string)
+
+(c4_argument_text) @string
+
+(c4_named_argument
+  "$" @punctuation.special
+  name: (identifier) @property
+  "=" @operator
+  value: (quoted_string) @string)
+
+(cynefin_statement
+  item: (quoted_string) @string)
+
 (sankey_field) @string
 
 (sankey_number) @number
@@ -504,7 +530,17 @@
 
 (mindmap_icon_name) @attribute
 
-(mindmap_label_fragment) @string
+(mindmap_label
+  (mindmap_label_fragment) @string)
+
+(mindmap_label
+  (quoted_string) @string)
+
+(mindmap_id) @variable
+
+(mindmap_class_statement
+  ":::" @punctuation.special
+  class: (mindmap_class_name) @type)
 
 (packet_statement
   label: (quoted_string) @string)
@@ -551,7 +587,10 @@
 
 ((requirement_block
   kind: (requirement_kind) @keyword
-  name: (identifier) @label)
+  name: [
+    (identifier)
+    (quoted_string)
+  ] @label)
   (#set! priority 110))
 
 ((requirement_property_statement
@@ -569,10 +608,16 @@
   (#set! priority 111))
 
 ((requirement_relationship_statement
-  source: (identifier) @label
+  source: [
+    (identifier)
+    (quoted_string)
+  ] @label
   operator: (requirement_relationship_operator) @operator
   relationship: (requirement_relationship_type) @keyword
-  target: (identifier) @label)
+  target: [
+    (identifier)
+    (quoted_string)
+  ] @label)
   (#set! priority 110))
 
 (sequence_message_statement
@@ -726,11 +771,208 @@
 (timeline_text_fragment) @string
 
 (tree_item_statement
+  name: [
+    (quoted_string)
+    (tree_name)
+  ] @string)
+
+(tree_branch) @punctuation.special
+
+(treemap_item_statement
   name: (quoted_string) @string)
+
+(treemap_item_statement
+  value: (number) @number)
+
+[
+  "set"
+  "union"
+  "text"
+] @keyword
+
+(venn_set_statement
+  set: (_) @variable)
+
+(venn_union_statement
+  set: (_) @variable)
+
+(venn_text_statement
+  set: (_) @variable)
+
+(venn_text_statement
+  text: (_) @string)
+
+(style_statement
+  set: (_) @variable)
+
+(venn_set_statement
+  size: (number) @number)
+
+(venn_union_statement
+  size: (number) @number)
 
 (tree_icon_annotation) @attribute
 
 (tree_description_annotation) @comment
+
+[
+  "flow"
+  "global"
+  "connector"
+  "block"
+  "columns"
+  "space"
+] @keyword
+
+(agentflow_flow_statement
+  id: (identifier) @module)
+
+(agentflow_connector_statement
+  id: (identifier) @module)
+
+(block_columns_statement
+  count: "auto" @constant)
+
+(block_node
+  id: (identifier) @variable)
+
+(block_arrow_direction) @constant
+
+(event_modeling_frame) @label
+
+(event_modeling_type) @keyword
+
+(event_modeling_name) @type
+
+(event_modeling_frame_statement
+  "->>" @operator)
+
+(event_modeling_frame_statement
+  data: (identifier) @label)
+
+(event_modeling_frame_statement
+  value: (brace_text) @string)
+
+(event_modeling_data_statement
+  name: (identifier) @label
+  value: (brace_text) @string)
+
+(event_modeling_note_statement
+  value: (brace_text) @string)
+
+(event_modeling_data_type) @attribute
+
+[
+  "given"
+  "when"
+  "then"
+] @keyword
+
+(railroad_rule
+  name: (identifier) @type)
+
+(railroad_rule
+  operator: _ @operator)
+
+(railroad_rule
+  (identifier) @variable)
+
+(railroad_operator) @operator
+
+(railroad_function) @function
+
+(railroad_special) @string.special
+
+(railroad_code) @number
+
+"actor" @keyword
+
+(usecase_node
+  id: (identifier) @variable)
+
+(usecase_actor_statement
+  id: (identifier) @variable)
+
+(usecase_boundary_statement
+  "systemBoundary" @keyword
+  (usecase_node
+    id: (identifier) @module)
+  (#set! priority 110))
+
+(usecase_stereotype) @attribute
+
+(usecase_arrow) @operator
+
+(usecase_relationship_statement
+  kind: _ @keyword)
+
+(usecase_edge_text) @string
+
+(usecase_json_statement
+  "json" @keyword
+  id: (identifier) @variable
+  value: (brace_text) @string)
+
+(usecase_note_statement
+  target: (identifier) @variable)
+
+(wardley_name) @variable
+
+(wardley_stage
+  name: (wardley_name) @constant
+  (#set! priority 110))
+
+(wardley_arrow) @operator
+
+(wardley_link_label) @string
+
+(wardley_strategy) @attribute
+
+(zenuml_participant_statement
+  name: (identifier) @variable)
+
+(zenuml_participant_statement
+  alias: (identifier) @variable)
+
+(zenuml_annotation) @attribute
+
+(zenuml_message_statement
+  source: (identifier) @variable
+  "->" @operator
+  target: (identifier) @variable)
+
+(zenuml_message_statement
+  text: (line_text) @string)
+
+(zenuml_call_statement
+  type: (identifier) @type)
+
+(zenuml_call_statement
+  variable: (identifier) @variable
+  "=" @operator)
+
+(zenuml_call_statement
+  source: (identifier) @variable
+  "->" @operator)
+
+(zenuml_call_statement
+  target: (identifier) @variable)
+
+(zenuml_call_statement
+  method: (identifier) @function)
+
+(zenuml_call_statement
+  "new" @keyword)
+
+(zenuml_arguments) @variable.parameter
+
+(zenuml_return_statement) @keyword
+
+(zenuml_return_statement
+  value: (line_text) @string
+  (#set! priority 110))
+
+(zenuml_fragment_keyword) @keyword
 
 (quoted_string) @string
 

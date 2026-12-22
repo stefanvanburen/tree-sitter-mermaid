@@ -18,11 +18,7 @@ The rejected alternative prioritizes deeper parsing for a smaller set of older d
 
 ## Tradeoff
 
-This grammar uses three fallback layers:
-
-- structured diagrams parse known headers and known body statements
-- baseline diagrams parse recognized headers while leaving body lines recoverable
-- `unknown_statement` preserves unknown lines without breaking nearby syntax
+Every diagram type has rules for its own header and statements. A line that matches none of them becomes an `unknown_statement`, which preserves it without breaking nearby syntax.
 
 That is the right tradeoff for editor tooling: highlighting, folding, indentation, and navigation should keep working even when Mermaid changes faster than the grammar.
 

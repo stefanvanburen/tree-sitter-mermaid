@@ -35,6 +35,7 @@ flowchart TD
                 (identifier))))
           (indentation)
           (end_statement))
+        (indentation)
         (flow_node_statement
           (standalone_flow_node
             (identifier)))
@@ -148,6 +149,7 @@ flowchart TD
                 (identifier))))
           (indentation)
           (end_statement))
+        (indentation)
         (flow_node_statement
           (standalone_flow_node
             (identifier)))))))

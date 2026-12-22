@@ -1,5 +1,5 @@
 ==================
-new experimental diagram headers
+adjacent experimental diagrams
 ==================
 
 C4Dynamic
@@ -15,13 +15,13 @@ actor customer
 venn-beta
 set A[Readers]
 railroad-beta
-diagram Main = Terminal("hello")
+greeting = terminal("hello") ;
 railroad-abnf-beta
-word = 1*ALPHA
+word = 1*ALPHA ;
 railroad-ebnf-beta
 word = "hello" ;
 railroad-peg-beta
-word <- 'hello'
+word <- 'hello' ;
 flowchart LR
 A --> B
 
@@ -29,88 +29,82 @@ A --> B
 
 (source_file
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (flow_statement
-    (flow_node_statement
-      (standalone_flow_node
+    (c4_diagram
+      (c4_diagram_header
+        (diagram_type))
+      (c4_statement
         (identifier)
-        (flow_shape
-          (round_label
+        (c4_argument_list
+          (identifier)
+          (identifier)
+          (quoted_string)))))
+  (diagram
+    (agentflow_diagram
+      (agentflow_diagram_header
+        (diagram_type)
+        (direction))
+      (agentflow_block
+        (agentflow_flow_statement
+          (identifier)
+          (square_label
             (label_text
-              (label_text_fragment)))))))
+              (label_text_fragment))))
+        (end_statement))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
+    (flow_diagram
+      (flow_diagram_header
         (diagram_type)
-        (direction))))
-  (unknown_statement
-    (identifier)
-    (identifier)
-    (unknown_token)
-    (identifier)
-    (unknown_token))
-  (end_statement)
+        (direction))
+      (subgraph_block
+        (subgraph_statement
+          (identifier))
+        (end_statement))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type)
-        (direction))))
-  (subgraph_block
-    (subgraph_statement
-      (identifier))
-    (end_statement))
+    (usecase_diagram
+      (usecase_diagram_header
+        (diagram_type))
+      (usecase_actor_statement
+        (identifier))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (identifier))
+    (venn_diagram
+      (venn_diagram_header
+        (diagram_type))
+      (venn_set_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment))))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (identifier)
-    (unknown_token))
+    (railroad_diagram
+      (railroad_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (railroad_function)
+        (quoted_string))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (identifier)
-    (unknown_token)
-    (identifier)
-    (unknown_token))
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (number)
+        (railroad_operator)
+        (identifier))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (unknown_token)
-    (number)
-    (unknown_token))
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (quoted_string))))
   (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (unknown_token)
-    (quoted_string))
-  (diagram
-    (baseline_diagram
-      (baseline_diagram_header
-        (diagram_type))))
-  (unknown_statement
-    (identifier)
-    (unknown_token)
-    (quoted_string))
+    (railroad_syntax_diagram
+      (railroad_syntax_diagram_header
+        (diagram_type))
+      (railroad_rule
+        (identifier)
+        (quoted_string))))
   (diagram
     (flow_diagram
       (flow_diagram_header
@@ -137,7 +131,7 @@ line",Demand,"3.5"
 
 sankey-beta
 Gas,Heat,10
-flowchart LR
+swimlane-beta LR
 A --> B
 
 ---
@@ -309,7 +303,7 @@ ishikawa-beta
   Slow builds
     Dependencies
       Too many packages
-flowchart LR
+swimlane-beta LR
 A --> B
 
 ---
@@ -440,7 +434,9 @@ web:R--L:cache
       (architecture_statement
         (architecture_edge_statement
           (identifier)
-          (architecture_arrow)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_port))
           (identifier))))))
 
 ==================
