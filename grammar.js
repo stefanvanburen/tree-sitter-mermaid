@@ -160,6 +160,8 @@ const diagramDefinitions = [
         $.sequence_loop_statement,
         $.sequence_block_statement,
         $.sequence_activation_statement,
+        $.sequence_destroy_statement,
+        $.sequence_link_statement,
         $.sequence_note_statement,
         $.sequence_message_statement,
         $.end_statement,
@@ -426,6 +428,7 @@ module.exports = grammar({
 
     sequence_participant_statement: ($) =>
       seq(
+        optional($.sequence_create_keyword),
         $.sequence_participant_keyword,
         field('name', $.sequence_actor),
         optional($.shape_data),
@@ -447,6 +450,17 @@ module.exports = grammar({
     sequence_activation_statement: ($) =>
       terminated($, $.sequence_activation_keyword, field('target', $.sequence_actor)),
 
+    sequence_destroy_statement: ($) =>
+      terminated($, $.sequence_destroy_keyword, field('target', $.sequence_actor)),
+
+    sequence_link_statement: ($) =>
+      terminated($,
+        $.sequence_link_keyword,
+        field('target', $.sequence_actor),
+        ':',
+        field('value', optional($.sequence_message_text)),
+      ),
+
     sequence_note_statement: ($) =>
       seq(
         $.sequence_note_keyword,
@@ -464,7 +478,7 @@ module.exports = grammar({
 
     sequence_participant_keyword: (_) => token(prec(5, choice('participant', 'actor'))),
 
-    sequence_as_keyword: (_) => token(prec(5, 'as')),
+    sequence_as_keyword: (_) => 'as',
 
     sequence_loop_keyword: (_) => token(prec(5, 'loop')),
 
@@ -472,6 +486,12 @@ module.exports = grammar({
       choice('alt', 'and', 'box', 'break', 'critical', 'else', 'opt', 'option', 'par', 'par_over', 'rect'),
 
     sequence_activation_keyword: (_) => choice('activate', 'deactivate'),
+
+    sequence_create_keyword: (_) => 'create',
+
+    sequence_destroy_keyword: (_) => 'destroy',
+
+    sequence_link_keyword: (_) => choice('details', 'link', 'links', 'properties'),
 
     sequence_note_keyword: (_) => choice('Note', 'note'),
 
@@ -483,7 +503,9 @@ module.exports = grammar({
 
     sequence_actor_list: ($) => seq($.sequence_actor, repeat(seq(',', $.sequence_actor))),
 
-    sequence_actor: ($) => $.identifier,
+    // Names can be several words, and contain dashes that do not start an arrow.
+    sequence_actor: ($) =>
+      repeat1(choice($.identifier, alias($.number, $.identifier), alias($._sequence_actor_word, $.identifier))),
 
     sequence_arrow: (_) =>
       choice(
@@ -523,7 +545,7 @@ module.exports = grammar({
 
     sequence_message_text: ($) => repeat1(choice($.html_tag, $.sequence_message_text_fragment)),
 
-    sequence_message_text_fragment: (_) => token(prec(PREC.remainder, /[^<\n\r;]+|</)),
+    sequence_message_text_fragment: (_) => token(prec(PREC.remainder, /([^<\n\r;#]|#(\w+;)?)+|</)),
 
     state_declaration_statement: ($) =>
       keywordStatement($, 'state', field('name', $.identifier)),
@@ -629,7 +651,12 @@ module.exports = grammar({
     _bare_flow_node: ($) => field('id', $._flow_node_id),
 
     _flow_node_id: ($) =>
-      choice($.identifier, alias($._compound_identifier, $.identifier), alias($.number, $.identifier)),
+      choice(
+        $.identifier,
+        alias($._sequence_actor_word, $.identifier),
+        alias($._compound_identifier, $.identifier),
+        alias($.number, $.identifier),
+      ),
 
     standalone_flow_node: ($) =>
       seq(
@@ -1317,6 +1344,7 @@ module.exports = grammar({
         $.number,
         $.quoted_string,
         $.unknown_token,
+        alias($._sequence_actor_word, $.unknown_token),
         alias($._compound_identifier, $.unknown_token),
       ))),
 
@@ -1358,8 +1386,13 @@ module.exports = grammar({
 
     identifier: (_) => token(/[A-Za-z_][A-Za-z0-9_]*/),
 
-    // An identifier that `identifier` does not cover: with inner dashes or dots,
-    // with letters outside ASCII, or starting with digits.
+    // An actor name word that `identifier` does not cover: with inner dashes or
+    // dots, with letters outside ASCII, or starting with digits. A `-x` starts an
+    // arrow. It comes after `identifier`, so that keywords still win a tie.
+    _sequence_actor_word: (_) =>
+      token(/([\p{L}_]|[0-9]+[\p{L}_])[\p{L}\p{N}_.]*(-[A-WYZa-wyz0-9_][\p{L}\p{N}_.]*)*/),
+
+    // The same for flowchart node IDs, where `-x` has no meaning.
     _compound_identifier: (_) => token(/([\p{L}_]|[0-9]+[\p{L}_])[\p{L}\p{N}_]*([.-][\p{L}\p{N}_]+)*/),
 
     number: (_) => token(/-?(0|[1-9][0-9]*)(\.[0-9]+)?/),

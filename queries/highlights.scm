@@ -343,7 +343,12 @@
 (sequence_loop_keyword) @keyword
 (sequence_block_keyword) @keyword
 (sequence_activation_keyword) @keyword
+(sequence_create_keyword) @keyword
+(sequence_destroy_keyword) @keyword
+(sequence_link_keyword) @keyword
 (sequence_activation_statement target: (sequence_actor) @variable)
+(sequence_destroy_statement target: (sequence_actor) @variable)
+(sequence_link_statement target: (sequence_actor) @variable)
 (sequence_note_keyword) @keyword
 (sequence_of_keyword) @keyword
 (sequence_message_text_fragment) @string

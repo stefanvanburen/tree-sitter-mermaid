@@ -3948,7 +3948,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -4050,6 +4050,32 @@
     }
   },
   {
+    "type": "sequence_destroy_statement",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sequence_actor",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_destroy_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_diagram",
     "named": true,
     "fields": {},
@@ -4090,7 +4116,15 @@
           "named": true
         },
         {
+          "type": "sequence_destroy_statement",
+          "named": true
+        },
+        {
           "type": "sequence_diagram_header",
+          "named": true
+        },
+        {
+          "type": "sequence_link_statement",
           "named": true
         },
         {
@@ -4126,6 +4160,47 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "sequence_link_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sequence_link_statement",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sequence_actor",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "sequence_message_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_link_keyword",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4240,11 +4315,6 @@
     }
   },
   {
-    "type": "sequence_message_text_fragment",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "sequence_note_keyword",
     "named": true,
     "fields": {}
@@ -4339,6 +4409,10 @@
       "types": [
         {
           "type": "sequence_as_keyword",
+          "named": true
+        },
+        {
+          "type": "sequence_create_keyword",
           "named": true
         },
         {
@@ -4918,11 +4992,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "timeline_text_fragment",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "title_statement",
@@ -6041,6 +6110,10 @@
     "named": false
   },
   {
+    "type": "details",
+    "named": false
+  },
+  {
     "type": "diagram_type",
     "named": true
   },
@@ -6205,7 +6278,15 @@
     "named": true
   },
   {
+    "type": "link",
+    "named": false
+  },
+  {
     "type": "linkStyle",
+    "named": false
+  },
+  {
+    "type": "links",
     "named": false
   },
   {
@@ -6301,6 +6382,10 @@
     "named": false
   },
   {
+    "type": "properties",
+    "named": false
+  },
+  {
     "type": "quadrant",
     "named": false
   },
@@ -6389,7 +6474,19 @@
     "named": true
   },
   {
+    "type": "sequence_create_keyword",
+    "named": true
+  },
+  {
+    "type": "sequence_destroy_keyword",
+    "named": true
+  },
+  {
     "type": "sequence_loop_keyword",
+    "named": true
+  },
+  {
+    "type": "sequence_message_text_fragment",
     "named": true
   },
   {
@@ -6471,6 +6568,10 @@
   {
     "type": "timeframe",
     "named": false
+  },
+  {
+    "type": "timeline_text_fragment",
+    "named": true
   },
   {
     "type": "timeline_time",

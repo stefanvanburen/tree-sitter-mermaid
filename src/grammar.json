@@ -4104,6 +4104,14 @@
                       },
                       {
                         "type": "SYMBOL",
+                        "name": "sequence_destroy_statement"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "sequence_link_statement"
+                      },
+                      {
+                        "type": "SYMBOL",
                         "name": "sequence_note_statement"
                       },
                       {
@@ -4141,6 +4149,14 @@
                 {
                   "type": "SYMBOL",
                   "name": "sequence_activation_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "sequence_destroy_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "sequence_link_statement"
                 },
                 {
                   "type": "SYMBOL",
@@ -5544,6 +5560,18 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "sequence_create_keyword"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SYMBOL",
           "name": "sequence_participant_keyword"
         },
@@ -5747,6 +5775,68 @@
         }
       ]
     },
+    "sequence_destroy_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "sequence_destroy_keyword"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "sequence_actor"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_terminator"
+        }
+      ]
+    },
+    "sequence_link_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "sequence_link_keyword"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "sequence_actor"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "sequence_message_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_terminator"
+        }
+      ]
+    },
     "sequence_note_statement": {
       "type": "SEQ",
       "members": [
@@ -5850,15 +5940,8 @@
       }
     },
     "sequence_as_keyword": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 5,
-        "content": {
-          "type": "STRING",
-          "value": "as"
-        }
-      }
+      "type": "STRING",
+      "value": "as"
     },
     "sequence_loop_keyword": {
       "type": "TOKEN",
@@ -5933,6 +6016,35 @@
         }
       ]
     },
+    "sequence_create_keyword": {
+      "type": "STRING",
+      "value": "create"
+    },
+    "sequence_destroy_keyword": {
+      "type": "STRING",
+      "value": "destroy"
+    },
+    "sequence_link_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "details"
+        },
+        {
+          "type": "STRING",
+          "value": "link"
+        },
+        {
+          "type": "STRING",
+          "value": "links"
+        },
+        {
+          "type": "STRING",
+          "value": "properties"
+        }
+      ]
+    },
     "sequence_note_keyword": {
       "type": "CHOICE",
       "members": [
@@ -6000,8 +6112,34 @@
       ]
     },
     "sequence_actor": {
-      "type": "SYMBOL",
-      "name": "identifier"
+      "type": "REPEAT1",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "number"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_sequence_actor_word"
+            },
+            "named": true,
+            "value": "identifier"
+          }
+        ]
+      }
     },
     "sequence_arrow": {
       "type": "CHOICE",
@@ -6160,7 +6298,7 @@
         "value": -5,
         "content": {
           "type": "PATTERN",
-          "value": "[^<\\n\\r;]+|<"
+          "value": "([^<\\n\\r;#]|#(\\w+;)?)+|<"
         }
       }
     },
@@ -6841,6 +6979,15 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_sequence_actor_word"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
           "type": "ALIAS",
@@ -12024,6 +12171,15 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
+                  "name": "_sequence_actor_word"
+                },
+                "named": true,
+                "value": "unknown_token"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
                   "name": "_compound_identifier"
                 },
                 "named": true,
@@ -12324,6 +12480,13 @@
       "content": {
         "type": "PATTERN",
         "value": "[A-Za-z_][A-Za-z0-9_]*"
+      }
+    },
+    "_sequence_actor_word": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "([\\p{L}_]|[0-9]+[\\p{L}_])[\\p{L}\\p{N}_.]*(-[A-WYZa-wyz0-9_][\\p{L}\\p{N}_.]*)*"
       }
     },
     "_compound_identifier": {
