@@ -140,6 +140,58 @@
                   },
                   {
                     "type": "SYMBOL",
+                    "name": "subgraph_block"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "subgraph_block"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "indentation"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "end_statement"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "end_statement"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "indentation"
+                  },
+                  {
+                    "type": "SYMBOL",
                     "name": "architecture_statement"
                   }
                 ]
@@ -836,8 +888,39 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_flow_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_flow_diagram_item"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PREC",
+                      "value": 1,
+                      "content": {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "indentation"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "end_statement"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "end_statement"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -1043,6 +1126,32 @@
           ]
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "indentation"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "subgraph_block"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "subgraph_block"
+            }
+          ]
+        },
+        {
           "type": "SYMBOL",
           "name": "_terminator"
         }
@@ -1061,8 +1170,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_architecture_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_architecture_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -1217,8 +1331,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_class_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_class_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -1488,8 +1607,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_cynefin_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_cynefin_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -1644,8 +1768,39 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_er_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_er_diagram_item"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PREC",
+                      "value": 1,
+                      "content": {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "indentation"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "end_statement"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "end_statement"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -1788,12 +1943,13 @@
                         "name": "flow_direction_statement"
                       },
                       {
-                        "type": "SYMBOL",
-                        "name": "subgraph_statement"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "end_statement"
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "er_subgraph_block"
+                        },
+                        "named": true,
+                        "value": "subgraph_block"
                       },
                       {
                         "type": "SYMBOL",
@@ -1832,12 +1988,13 @@
                   "name": "flow_direction_statement"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "subgraph_statement"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "end_statement"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "er_subgraph_block"
+                  },
+                  "named": true,
+                  "value": "subgraph_block"
                 },
                 {
                   "type": "SYMBOL",
@@ -1874,8 +2031,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_event_modeling_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_event_modeling_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2030,8 +2192,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_gantt_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_gantt_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2228,8 +2395,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_git_graph_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_git_graph_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2400,8 +2572,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_info_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_info_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2556,8 +2733,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_journey_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_journey_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2730,8 +2912,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_ishikawa_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_ishikawa_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -2895,8 +3082,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_mindmap_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_mindmap_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3051,8 +3243,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_packet_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_packet_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3216,8 +3413,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_pie_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_pie_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3384,8 +3586,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_quadrant_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_quadrant_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3592,8 +3799,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_radar_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_radar_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3748,8 +3960,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_requirement_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_requirement_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -3904,8 +4121,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_sankey_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_sankey_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -4105,8 +4327,39 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_sequence_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_sequence_diagram_item"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PREC",
+                      "value": 1,
+                      "content": {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "indentation"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "end_statement"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "end_statement"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -4242,11 +4495,11 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "sequence_loop_statement"
+                        "name": "sequence_block"
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "sequence_block_statement"
+                        "name": "sequence_branch_statement"
                       },
                       {
                         "type": "SYMBOL",
@@ -4267,10 +4520,6 @@
                       {
                         "type": "SYMBOL",
                         "name": "sequence_message_statement"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "end_statement"
                       }
                     ]
                   }
@@ -4290,11 +4539,11 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "sequence_loop_statement"
+                  "name": "sequence_block"
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "sequence_block_statement"
+                  "name": "sequence_branch_statement"
                 },
                 {
                   "type": "SYMBOL",
@@ -4315,10 +4564,6 @@
                 {
                   "type": "SYMBOL",
                   "name": "sequence_message_statement"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "end_statement"
                 }
               ]
             }
@@ -4343,8 +4588,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_state_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_state_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -4614,8 +4864,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_timeline_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_timeline_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -4770,8 +5025,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_tree_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_tree_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -4904,8 +5164,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_wardley_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_wardley_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -5060,8 +5325,13 @@
           {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_xychart_diagram_item"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_xychart_diagram_item"
+                }
+              ]
             }
           }
         ]
@@ -5629,14 +5899,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "subgraph_statement"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "end_statement"
-        },
-        {
-          "type": "SYMBOL",
           "name": "class_def_statement"
         },
         {
@@ -5915,6 +6177,69 @@
         }
       }
     },
+    "sequence_block": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "sequence_loop_statement"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "sequence_block_statement"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_sequence_diagram_item"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "indentation"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "end_statement"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "end_statement"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "sequence_loop_statement": {
       "type": "SEQ",
       "members": [
@@ -5950,6 +6275,35 @@
         {
           "type": "SYMBOL",
           "name": "sequence_block_keyword"
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "sequence_message_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_terminator"
+        }
+      ]
+    },
+    "sequence_branch_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "sequence_branch_keyword"
         },
         {
           "type": "FIELD",
@@ -6182,10 +6536,6 @@
         },
         {
           "type": "STRING",
-          "value": "and"
-        },
-        {
-          "type": "STRING",
           "value": "box"
         },
         {
@@ -6198,15 +6548,7 @@
         },
         {
           "type": "STRING",
-          "value": "else"
-        },
-        {
-          "type": "STRING",
           "value": "opt"
-        },
-        {
-          "type": "STRING",
-          "value": "option"
         },
         {
           "type": "STRING",
@@ -6219,6 +6561,23 @@
         {
           "type": "STRING",
           "value": "rect"
+        }
+      ]
+    },
+    "sequence_branch_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "and"
+        },
+        {
+          "type": "STRING",
+          "value": "else"
+        },
+        {
+          "type": "STRING",
+          "value": "option"
         }
       ]
     },
@@ -6535,44 +6894,66 @@
       ]
     },
     "state_block": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_state_declaration"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_state_diagram_item"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_state_declaration"
+              },
+              {
+                "type": "STRING",
+                "value": "{"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT",
+            "content": {
               "type": "SYMBOL",
-              "name": "indentation"
-            },
-            {
-              "type": "BLANK"
+              "name": "_state_diagram_item"
             }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_terminator"
-        }
-      ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "indentation"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "}"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_terminator"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "_state_declaration": {
       "type": "SEQ",
@@ -7092,6 +7473,114 @@
           "name": "_terminator"
         }
       ]
+    },
+    "subgraph_block": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "subgraph_statement"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_flow_diagram_item"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "indentation"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "end_statement"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "end_statement"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "er_subgraph_block": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "subgraph_statement"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_er_diagram_item"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "indentation"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "end_statement"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "end_statement"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "subgraph_statement": {
       "type": "SEQ",
@@ -8760,7 +9249,7 @@
         "value": -5,
         "content": {
           "type": "PATTERN",
-          "value": "[^,\\n\\r;]+"
+          "value": "[^,\\n\\r;]+(,[ \\t]*[0-9.]+)*"
         }
       }
     },
@@ -10143,77 +10632,104 @@
       ]
     },
     "class_namespace": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "namespace"
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "namespace"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "name",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_node_id"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "class_literal_name"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "FIELD",
+                        "name": "label",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "square_label"
+                        }
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "STRING",
+                "value": "{"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_diagram_item"
+            }
+          },
+          {
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_node_id"
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "indentation"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "}"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_terminator"
+                  }
+                ]
               },
               {
-                "type": "SYMBOL",
-                "name": "class_literal_name"
+                "type": "BLANK"
               }
             ]
           }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "label",
-              "content": {
-                "type": "SYMBOL",
-                "name": "square_label"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_class_diagram_item"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "indentation"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_terminator"
-        }
-      ]
+        ]
+      }
     },
     "class_link_statement": {
       "type": "SEQ",

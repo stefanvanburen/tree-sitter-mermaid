@@ -84,22 +84,21 @@ end
       (flow_diagram_header
         (diagram_type)
         (direction))
-      (flow_statement
+      (subgraph_block
         (subgraph_statement
           (identifier)
           (square_label
             (label_text
-              (label_text_fragment)))))
-      (indentation)
-      (flow_statement
-        (flow_edge_statement
-          (flow_node
-            (identifier))
-          (flow_edge
-            (arrow))
-          (flow_node
-            (identifier))))
-      (flow_statement
+              (label_text_fragment))))
+        (indentation)
+        (flow_statement
+          (flow_edge_statement
+            (flow_node
+              (identifier))
+            (flow_edge
+              (arrow))
+            (flow_node
+              (identifier))))
         (end_statement)))))
 
 ==================
@@ -119,24 +118,23 @@ end
       (flow_diagram_header
         (diagram_type)
         (direction))
-      (flow_statement
+      (subgraph_block
         (subgraph_statement
           (identifier)
           (square_label
             (label_text
-              (label_text_fragment)))))
-      (indentation)
-      (flow_statement
-        (flow_node_statement
-          (standalone_flow_node
-            (identifier)
-            (flow_shape
-              (square_label
-                (label_text
-                  (label_text_fragment)
-                  (html_tag)
-                  (label_text_fragment)))))))
-      (flow_statement
+              (label_text_fragment))))
+        (indentation)
+        (flow_statement
+          (flow_node_statement
+            (standalone_flow_node
+              (identifier)
+              (flow_shape
+                (square_label
+                  (label_text
+                    (label_text_fragment)
+                    (html_tag)
+                    (label_text_fragment)))))))
         (end_statement)))))
 
 ==================
@@ -174,14 +172,13 @@ flowchart TD
             (arrow))
           (flow_node
             (identifier))))
-      (flow_statement
+      (subgraph_block
         (subgraph_statement
-          (identifier)))
-      (flow_node_statement
-        (standalone_flow_node
-          (identifier)))
-      (indentation)
-      (flow_statement
+          (identifier))
+        (flow_node_statement
+          (standalone_flow_node
+            (identifier)))
+        (indentation)
         (end_statement))
       (flow_statement
         (flow_edge_statement

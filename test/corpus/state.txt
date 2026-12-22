@@ -44,7 +44,6 @@ stateDiagram-v2
           (identifier))
         (indentation)
         (state_concurrency_statement)
-        (indentation)
         (state_block
           (identifier)
           (indentation)

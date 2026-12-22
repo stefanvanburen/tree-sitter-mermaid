@@ -599,6 +599,8 @@
 
 (sequence_block_keyword) @keyword
 
+(sequence_branch_keyword) @keyword
+
 (sequence_activation_keyword) @keyword
 
 (sequence_create_keyword) @keyword

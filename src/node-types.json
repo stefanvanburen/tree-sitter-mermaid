@@ -1874,7 +1874,7 @@
           "named": true
         },
         {
-          "type": "subgraph_statement",
+          "type": "subgraph_block",
           "named": true
         }
       ]
@@ -2269,6 +2269,10 @@
           "named": true
         },
         {
+          "type": "end_statement",
+          "named": true
+        },
+        {
           "type": "flow_diagram_header",
           "named": true
         },
@@ -2282,6 +2286,10 @@
         },
         {
           "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "subgraph_block",
           "named": true
         }
       ]
@@ -2548,10 +2556,6 @@
           "named": true
         },
         {
-          "type": "end_statement",
-          "named": true
-        },
-        {
           "type": "flow_direction_statement",
           "named": true
         },
@@ -2569,10 +2573,6 @@
         },
         {
           "type": "style_statement",
-          "named": true
-        },
-        {
-          "type": "subgraph_statement",
           "named": true
         }
       ]
@@ -4669,6 +4669,81 @@
     }
   },
   {
+    "type": "sequence_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "end_statement",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "sequence_activation_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_autonumber_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_block",
+          "named": true
+        },
+        {
+          "type": "sequence_block_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_branch_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_destroy_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_link_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_loop_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_message_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_note_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_participant_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_block_keyword",
     "named": true,
     "fields": {}
@@ -4694,6 +4769,37 @@
       "types": [
         {
           "type": "sequence_block_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_branch_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sequence_branch_statement",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "sequence_message_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_branch_keyword",
           "named": true
         }
       ]
@@ -4762,7 +4868,11 @@
           "named": true
         },
         {
-          "type": "sequence_block_statement",
+          "type": "sequence_block",
+          "named": true
+        },
+        {
+          "type": "sequence_branch_statement",
           "named": true
         },
         {
@@ -4775,10 +4885,6 @@
         },
         {
           "type": "sequence_link_statement",
-          "named": true
-        },
-        {
-          "type": "sequence_loop_statement",
           "named": true
         },
         {
@@ -5125,6 +5231,10 @@
           "named": true
         },
         {
+          "type": "end_statement",
+          "named": true
+        },
+        {
           "type": "event_modeling_statement",
           "named": true
         },
@@ -5158,6 +5268,10 @@
         },
         {
           "type": "radar_statement",
+          "named": true
+        },
+        {
+          "type": "subgraph_block",
           "named": true
         },
         {
@@ -5791,6 +5905,81 @@
       "types": [
         {
           "type": "style_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "subgraph_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_def_statement",
+          "named": true
+        },
+        {
+          "type": "class_statement",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "end_statement",
+          "named": true
+        },
+        {
+          "type": "er_entity_block",
+          "named": true
+        },
+        {
+          "type": "er_entity_statement",
+          "named": true
+        },
+        {
+          "type": "er_relationship_statement",
+          "named": true
+        },
+        {
+          "type": "flow_direction_statement",
+          "named": true
+        },
+        {
+          "type": "flow_node_statement",
+          "named": true
+        },
+        {
+          "type": "flow_statement",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "style_statement",
+          "named": true
+        },
+        {
+          "type": "subgraph_block",
+          "named": true
+        },
+        {
+          "type": "subgraph_statement",
           "named": true
         }
       ]

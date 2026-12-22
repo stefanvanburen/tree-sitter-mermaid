@@ -683,20 +683,21 @@ Bob-->>John: Jolly good!
           (identifier))
         (sequence_message_text
           (sequence_message_text_fragment)))
-      (sequence_loop_statement
-        (sequence_loop_keyword)
-        (sequence_message_text
-          (sequence_message_text_fragment)))
-      (indentation)
-      (sequence_message_statement
-        (sequence_actor
-          (identifier))
-        (sequence_arrow)
-        (sequence_actor
-          (identifier))
-        (sequence_message_text
-          (sequence_message_text_fragment)))
-      (end_statement)
+      (sequence_block
+        (sequence_loop_statement
+          (sequence_loop_keyword)
+          (sequence_message_text
+            (sequence_message_text_fragment)))
+        (indentation)
+        (sequence_message_statement
+          (sequence_actor
+            (identifier))
+          (sequence_arrow)
+          (sequence_actor
+            (identifier))
+          (sequence_message_text
+            (sequence_message_text_fragment)))
+        (end_statement))
       (sequence_note_statement
         (sequence_note_keyword)
         (sequence_note_side_position)

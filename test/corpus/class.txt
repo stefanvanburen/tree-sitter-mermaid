@@ -101,13 +101,11 @@ classDiagram
         (square_label
           (label_text
             (label_text_fragment)))
-        (indentation)
         (class_entity_statement
           (identifier))
         (indentation)
         (class_namespace
           (identifier)
-          (indentation)
           (class_block
             (identifier)
             (class_block_member_statement

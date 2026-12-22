@@ -70,13 +70,13 @@ const diagramDefinitions = [
         $.er_entity_statement,
         $.er_relationship_statement,
         $.flow_direction_statement,
-        $.subgraph_statement,
-        $.end_statement,
+        alias($.er_subgraph_block, $.subgraph_block),
         $.class_def_statement,
         $.class_statement,
         $.style_statement,
       ),
     ],
+    strayStatements: ($) => [$.end_statement],
   },
   {
     name: 'event_modeling',
@@ -88,8 +88,13 @@ const diagramDefinitions = [
     name: 'flow',
     types: ['flowchart', 'flowchart-elk', 'flowchart-v2', 'graph'],
     header: {direction: true},
-    statements: ($) => [$.flow_statement, alias($._bare_flow_node_statement, $.flow_node_statement)],
-    topLevelStatements: ($) => [$.flow_statement],
+    statements: ($) => [
+      $.flow_statement,
+      alias($._bare_flow_node_statement, $.flow_node_statement),
+      $.subgraph_block,
+    ],
+    strayStatements: ($) => [$.end_statement],
+    topLevelStatements: ($) => [$.flow_statement, $.subgraph_block, $.end_statement],
   },
   {
     name: 'gantt',
@@ -179,16 +184,16 @@ const diagramDefinitions = [
       choice(
         $.sequence_participant_statement,
         $.sequence_autonumber_statement,
-        $.sequence_loop_statement,
-        $.sequence_block_statement,
+        $.sequence_block,
+        $.sequence_branch_statement,
         $.sequence_activation_statement,
         $.sequence_destroy_statement,
         $.sequence_link_statement,
         $.sequence_note_statement,
         $.sequence_message_statement,
-        $.end_statement,
       ),
     ],
+    strayStatements: ($) => [$.end_statement],
   },
   {
     name: 'state',
@@ -310,7 +315,10 @@ const diagramItem = ($, definition) => {
 const diagramRules = Object.fromEntries(scopedDiagramDefinitions.flatMap((definition) => [
   [
     diagramRuleName(definition),
-    ($) => prec.right(seq($[diagramHeaderRuleName(definition)], repeat($[diagramItemRuleName(definition)]))),
+    ($) => prec.right(seq($[diagramHeaderRuleName(definition)], repeat(choice(
+      $[diagramItemRuleName(definition)],
+      ...(definition.strayStatements?.($) ?? []).map((rule) => bodyItem($, rule)),
+    )))),
   ],
   [
     diagramHeaderRuleName(definition),
@@ -325,6 +333,17 @@ const diagramRules = Object.fromEntries(scopedDiagramDefinitions.flatMap((defini
     ($) => diagramItem($, definition),
   ],
 ]));
+
+// The closing line of a block is optional, so that a block still being typed is not
+// an error. It then runs to the end of its parent. This only suits a block holding the
+// same statements as its parent. A class member can be named `note`, for example, so
+// without a required `}` it could also start a note.
+const block = (opening, item, closing) => prec.right(seq(opening, repeat(item), optional(closing)));
+
+const endedBlock = ($, opening, item) => block(opening, item, bodyItem($, $.end_statement));
+
+const bracedBlock = ($, opening, item) =>
+  block(seq(opening, '{'), item, seq(optional($.indentation), '}', $._terminator));
 
 const topLevelStatementRules = ($) =>
   scopedDiagramDefinitions.flatMap((definition) => {
@@ -433,8 +452,6 @@ module.exports = grammar({
     flow_statement: ($) =>
       choice(
         $.flow_direction_statement,
-        $.subgraph_statement,
-        $.end_statement,
         $.class_def_statement,
         $.class_statement,
         $.style_statement,
@@ -471,11 +488,17 @@ module.exports = grammar({
 
     sequence_autonumber_off: (_) => token(prec(5, 'off')),
 
+    sequence_block: ($) =>
+      endedBlock($, choice($.sequence_loop_statement, $.sequence_block_statement), $._sequence_diagram_item),
+
     sequence_loop_statement: ($) =>
       terminated($, $.sequence_loop_keyword, field('label', optional($.sequence_message_text))),
 
     sequence_block_statement: ($) =>
       terminated($, $.sequence_block_keyword, field('label', optional($.sequence_message_text))),
+
+    sequence_branch_statement: ($) =>
+      terminated($, $.sequence_branch_keyword, field('label', optional($.sequence_message_text))),
 
     sequence_activation_statement: ($) =>
       terminated($, $.sequence_activation_keyword, field('target', $.sequence_actor)),
@@ -513,7 +536,9 @@ module.exports = grammar({
     sequence_loop_keyword: (_) => token(prec(5, 'loop')),
 
     sequence_block_keyword: (_) =>
-      choice('alt', 'and', 'box', 'break', 'critical', 'else', 'opt', 'option', 'par', 'par_over', 'rect'),
+      choice('alt', 'box', 'break', 'critical', 'opt', 'par', 'par_over', 'rect'),
+
+    sequence_branch_keyword: (_) => choice('and', 'else', 'option'),
 
     sequence_activation_keyword: (_) => choice('activate', 'deactivate'),
 
@@ -580,7 +605,7 @@ module.exports = grammar({
     state_declaration_statement: ($) => terminated($, $._state_declaration),
 
     state_block: ($) =>
-      seq($._state_declaration, '{', repeat($._state_diagram_item), optional($.indentation), '}', $._terminator),
+      bracedBlock($, $._state_declaration, $._state_diagram_item),
 
     _state_declaration: ($) =>
       seq(
@@ -650,6 +675,10 @@ module.exports = grammar({
     state_transition_label: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;][^\n\r;]*/)),
 
     flow_direction_statement: ($) => keywordStatement($, 'direction', field('direction', $.direction)),
+
+    subgraph_block: ($) => endedBlock($, $.subgraph_statement, $._flow_diagram_item),
+
+    er_subgraph_block: ($) => endedBlock($, $.subgraph_statement, $._er_diagram_item),
 
     subgraph_statement: ($) =>
       seq(
@@ -861,7 +890,7 @@ module.exports = grammar({
 
     style_property_name: (_) => token(/[A-Za-z_-][A-Za-z0-9_-]*/),
 
-    style_value: (_) => token(prec(PREC.remainder, /[^,\n\r;]+/)),
+    style_value: (_) => token(prec(PREC.remainder, /[^,\n\r;]+(,[ \t]*[0-9.]+)*/)),
 
     architecture_statement: ($) =>
       choice(
@@ -1044,15 +1073,13 @@ module.exports = grammar({
       terminated($, choice($._class_declaration, field('name', $._class_name))),
 
     class_namespace: ($) =>
-      seq(
-        'namespace',
-        field('name', choice($._node_id, $.class_literal_name)),
-        optional(field('label', $.square_label)),
-        '{',
-        repeat($._class_diagram_item),
-        optional($.indentation),
-        '}',
-        $._terminator,
+      bracedBlock($,
+        seq(
+          'namespace',
+          field('name', choice($._node_id, $.class_literal_name)),
+          optional(field('label', $.square_label)),
+        ),
+        $._class_diagram_item,
       ),
 
     class_link_statement: ($) =>

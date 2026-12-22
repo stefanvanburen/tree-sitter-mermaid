@@ -83,16 +83,17 @@ erDiagram
         (class_annotation
           (identifier))
         (indentation))
-      (subgraph_statement
-        (identifier)
-        (square_label
-          (label_text
-            (label_text_fragment))))
-      (indentation)
-      (er_entity_statement
-        (identifier))
-      (indentation)
-      (end_statement)
+      (subgraph_block
+        (subgraph_statement
+          (identifier)
+          (square_label
+            (label_text
+              (label_text_fragment))))
+        (indentation)
+        (er_entity_statement
+          (identifier))
+        (indentation)
+        (end_statement))
       (class_def_statement
         (identifier)
         (identifier)
