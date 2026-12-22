@@ -141,8 +141,6 @@
   "clear"
   "chaotic"
   "confusion"
-  "places"
-  "contains"
   "entity"
   "data"
   "dateFormat"
@@ -345,40 +343,62 @@
 (class_method
   name: (identifier) @function)
 
-((er_relationship_statement
-  source: (identifier) @type
-  relationship: (er_relationship_label) @keyword
+(er_relationship_statement
+  source: (identifier) @type)
+
+(er_relationship_statement
   target: (identifier) @type)
+
+((er_relationship_statement
+  source: (quoted_string) @type)
   (#set! priority 110))
 
 ((er_relationship_statement
-  source: (identifier) @type
-  operator: (er_relationship_operator) @operator
-  target: (identifier) @type)
+  target: (quoted_string) @type)
   (#set! priority 110))
+
+(er_relationship_operator) @operator
+
+(er_cardinality) @keyword
+
+(er_relationship_word) @keyword
+
+(er_relationship_statement
+  ":" @punctuation.delimiter)
 
 (er_relationship_statement
   label: (_) @string)
 
+(er_entity_statement
+  name: (identifier) @type)
+
+((er_entity_statement
+  name: (quoted_string) @type)
+  (#set! priority 110))
+
 (er_entity_block
   name: (identifier) @type)
+
+((er_entity_block
+  name: (quoted_string) @type)
+  (#set! priority 110))
 
 (er_entity_alias
   text: (_) @string)
 
 (er_entity_attribute_statement
-  type: (identifier) @type
+  type: (identifier) @type)
+
+(er_entity_attribute_statement
+  "?" @operator)
+
+(er_entity_attribute_statement
   name: (identifier) @property)
 
 (er_attribute_key) @constant
 
 (er_entity_attribute_statement
   comment: (quoted_string) @string)
-
-((er_attribute_statement
-  entity: (identifier) @type
-  attribute: (identifier) @property)
-  (#set! priority 110))
 
 (gantt_date_format_statement
   format: (gantt_date_format) @string.special)

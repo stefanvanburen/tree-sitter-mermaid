@@ -106,10 +106,9 @@ cynefin-beta
 
 erDiagram
   title Entity Relationship
-  CUSTOMER places ORDER
-  ORDER contains LINE_ITEM
-  CUSTOMER id email
-  ORDER id created_at
+  CUSTOMER ||--o{ ORDER : places
+  ORDER ||--|{ LINE_ITEM : contains
+  DELIVERY
 
 eventmodeling
   title Event Model

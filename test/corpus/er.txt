@@ -1,0 +1,193 @@
+==================
+er entities and attributes
+==================
+
+erDiagram
+    direction LR
+    CUSTOMER
+    "Line Item"[item]
+    ORDER["Customer order"]:::big,bold {
+        string[] parts
+        varchar(5) code FK, UK "a note"
+        string? middle-name
+        List~int~ sizes
+        int *id PK
+        %% a comment
+    }
+    CUSTOMER:::big {
+    }
+    subgraph shop [The shop]
+        LINE-ITEM
+    end
+    classDef big,bold fill:#f9f
+    class CUSTOMER,LINE-ITEM big
+    style CUSTOMER,ORDER fill:#f9f
+
+---
+
+(source_file
+  (diagram
+    (er_diagram
+      (er_diagram_header
+        (diagram_type))
+      (indentation)
+      (flow_direction_statement
+        (direction))
+      (er_entity_statement
+        (identifier))
+      (indentation)
+      (er_entity_statement
+        (quoted_string)
+        (er_entity_alias
+          (label_text
+            (label_text_fragment))))
+      (indentation)
+      (er_entity_block
+        (identifier)
+        (er_entity_alias
+          (quoted_string))
+        (class_annotation
+          (identifier)
+          (identifier))
+        (indentation)
+        (er_entity_attribute_statement
+          (identifier)
+          (identifier))
+        (indentation)
+        (er_entity_attribute_statement
+          (identifier)
+          (identifier)
+          (er_attribute_key_list
+            (er_attribute_key)
+            (er_attribute_key))
+          (quoted_string))
+        (indentation)
+        (er_entity_attribute_statement
+          (identifier)
+          (identifier))
+        (indentation)
+        (er_entity_attribute_statement
+          (identifier)
+          (identifier))
+        (indentation)
+        (er_entity_attribute_statement
+          (identifier)
+          (identifier)
+          (er_attribute_key_list
+            (er_attribute_key)))
+        (indentation)
+        (comment)
+        (indentation))
+      (er_entity_block
+        (identifier)
+        (class_annotation
+          (identifier))
+        (indentation))
+      (subgraph_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment))))
+      (indentation)
+      (er_entity_statement
+        (identifier))
+      (indentation)
+      (end_statement)
+      (class_def_statement
+        (identifier)
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))))
+      (class_statement
+        (identifier_list
+          (identifier)
+          (identifier))
+        (identifier))
+      (style_statement
+        (identifier)
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value)))))))
+
+==================
+er relationships
+==================
+
+erDiagram
+    CUSTOMER:::big }|..|{ DELIVERY-ADDRESS : uses
+    "Line Item" ||--o| ORDER:::bold : "belongs to"
+    CAR 1 to zero or more NAMED-DRIVER : allows
+    PERSON many(0) optionally to 0+ NAMED-DRIVER : is
+
+---
+
+(source_file
+  (diagram
+    (er_diagram
+      (er_diagram_header
+        (diagram_type))
+      (er_relationship_statement
+        (identifier)
+        (class_annotation
+          (identifier))
+        (er_relationship_operator)
+        (identifier)
+        (er_relationship_text))
+      (indentation)
+      (er_relationship_statement
+        (quoted_string)
+        (er_relationship_operator)
+        (identifier)
+        (class_annotation
+          (identifier))
+        (er_relationship_text))
+      (er_relationship_statement
+        (identifier)
+        (er_cardinality)
+        (er_relationship_word)
+        (er_cardinality)
+        (identifier)
+        (er_relationship_text))
+      (indentation)
+      (er_relationship_statement
+        (identifier)
+        (er_cardinality)
+        (er_relationship_word)
+        (er_cardinality)
+        (identifier)
+        (er_relationship_text)))))
+
+==================
+indented diagram
+==================
+
+  journey
+    title My day
+    section Work
+      Do work: 1: Me, Cat
+
+---
+
+(source_file
+  (indentation)
+  (diagram
+    (journey_diagram
+      (journey_diagram_header
+        (diagram_type))
+      (common_statement
+        (title_statement
+          (line_text)))
+      (journey_section_statement
+        (journey_section_name))
+      (indentation)
+      (journey_task_statement
+        (journey_task_label
+          (identifier)
+          (identifier))
+        (number)
+        (identifier)
+        (identifier)))))

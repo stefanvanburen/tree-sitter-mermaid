@@ -64,7 +64,19 @@ const diagramDefinitions = [
   {
     name: 'er',
     types: ['erDiagram'],
-    statements: ($) => [choice($.er_entity_block, $.er_relationship_statement, $.er_attribute_statement)],
+    statements: ($) => [
+      choice(
+        $.er_entity_block,
+        $.er_entity_statement,
+        $.er_relationship_statement,
+        $.flow_direction_statement,
+        $.subgraph_statement,
+        $.end_statement,
+        $.class_def_statement,
+        $.class_statement,
+        $.style_statement,
+      ),
+    ],
   },
   {
     name: 'event_modeling',
@@ -344,7 +356,7 @@ module.exports = grammar({
         $.frontmatter,
         $.directive,
         bodyItem($, $.comment),
-        $.diagram,
+        bodyItem($, $.diagram),
         bodyItem($, $.common_statement),
         ...topLevelStatementRules($),
         $.unknown_statement,
@@ -669,7 +681,8 @@ module.exports = grammar({
     style_statement: ($) =>
       seq(
         'style',
-        field('target', $.identifier),
+        field('target', $._node_id),
+        repeat(seq(',', field('target', $._node_id))),
         optional($.style_list),
         $._terminator,
       ),
@@ -1063,44 +1076,52 @@ module.exports = grammar({
     cynefin_domain: (_) => choice('complex', 'complicated', 'clear', 'chaotic', 'confusion'),
 
     er_relationship_statement: ($) =>
-      choice(
-        seq(
-          field('source', $.identifier),
-          field('relationship', $.er_relationship_label),
-          field('target', $.identifier),
-          $._terminator,
-        ),
-        seq(
-          field('source', $.identifier),
+      terminated($,
+        field('source', $._er_entity_reference),
+        choice(
           field('operator', $.er_relationship_operator),
-          field('target', $.identifier),
-          optional(seq(':', field('label', $.er_relationship_text))),
-          $._terminator,
+          seq(
+            field('source_cardinality', $.er_cardinality),
+            field('operator', $.er_relationship_word),
+            field('target_cardinality', $.er_cardinality),
+          ),
         ),
-      ),
-
-    er_relationship_label: (_) =>
-      choice(
-        'places',
-        'contains',
-        'owns',
-        'has',
-        'includes',
-        'uses',
+        field('target', $._er_entity_reference),
+        optional(seq(':', field('label', $.er_relationship_text))),
       ),
 
     er_relationship_operator: (_) =>
-      token(/(?:\|\||\|o|}\||}o)(?:--|\.\.)(?:\|\||o\||\|\{|o\{)/),
+      token(/(\|\||\|o|o\||\}o|o\{|\}\||\|\{|u)(--|\.\.|\.-|-\.)(\|\||\|o|o\||\}o|o\{|\}\||\|\{)/),
+
+    er_cardinality: (_) =>
+      token(/(one|zero)[ \t]+or[ \t]+(zero|one|more|many)|(only[ \t]+)?one|many(\([01]\))?|[01]\+|1/),
+
+    er_relationship_word: (_) => token(/(optionally[ \t]+)?to/),
 
     er_relationship_text: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;][^\n\r;]*/)),
 
+    _er_entity_name: ($) => choice($._node_id, $.quoted_string),
+
+    _er_entity_reference: ($) =>
+      seq($._er_entity_name, optional(alias($._er_class_annotation, $.class_annotation))),
+
+    _er_class_annotation: ($) =>
+      seq(':::', field('name', $.identifier), repeat(seq(',', field('name', $.identifier)))),
+
+    _er_entity_declaration: ($) =>
+      seq(
+        field('name', $._er_entity_name),
+        optional(field('alias', $.er_entity_alias)),
+        optional(alias($._er_class_annotation, $.class_annotation)),
+      ),
+
+    er_entity_statement: ($) => terminated($, $._er_entity_declaration),
+
     er_entity_block: ($) =>
       seq(
-        field('name', $.identifier),
-        optional(field('alias', $.er_entity_alias)),
+        $._er_entity_declaration,
         '{',
-        $._terminator,
-        repeat(choice(bodyItem($, $.er_entity_attribute_statement), $._terminator)),
+        repeat(choice(bodyItem($, $.er_entity_attribute_statement), bodyItem($, $.comment), $._terminator)),
         optional($.indentation),
         '}',
         $._terminator,
@@ -1110,23 +1131,21 @@ module.exports = grammar({
 
     er_entity_attribute_statement: ($) =>
       seq(
-        field('type', $.identifier),
-        field('name', $.identifier),
+        field('type', $._er_attribute_word),
+        optional('?'),
+        field('name', $._er_attribute_word),
         optional(field('keys', $.er_attribute_key_list)),
         optional(field('comment', $.quoted_string)),
         $._terminator,
       ),
 
+    // Types and names can hold brackets, as in `string[]` and `varchar(5)`.
+    _er_attribute_word: ($) =>
+      choice($.identifier, alias($._er_attribute_compound_word, $.identifier), $.class_literal_name),
+
     er_attribute_key_list: ($) => seq($.er_attribute_key, repeat(seq(',', $.er_attribute_key))),
 
     er_attribute_key: (_) => choice('PK', 'FK', 'UK'),
-
-    er_attribute_statement: ($) =>
-      seq(
-        field('entity', $.identifier),
-        repeat1(field('attribute', $.identifier)),
-        $._terminator,
-      ),
 
     event_modeling_statement: ($) =>
       lineRemainderStatement($, choice('entity', 'data', 'note', 'gwt', 'tf', 'timeframe', 'rf', 'resetframe')),
@@ -1211,7 +1230,7 @@ module.exports = grammar({
         optional(':'),
         field('score', $.number),
         optional(':'),
-        repeat1(field('actor', $.identifier)),
+        repeat1(seq(field('actor', $.identifier), optional(','))),
         $._terminator,
       ),
 
@@ -1518,7 +1537,7 @@ module.exports = grammar({
         alias($._compound_identifier, $.unknown_token),
       ))),
 
-    identifier_list: ($) => seq($.identifier, repeat(seq(',', $.identifier))),
+    identifier_list: ($) => seq($._node_id, repeat(seq(',', $._node_id))),
 
     number_list: ($) => seq($.number, repeat(seq(',', $.number))),
 
@@ -1563,6 +1582,10 @@ module.exports = grammar({
     // arrow. It comes after `identifier`, so that keywords still win a tie.
     _sequence_actor_word: (_) =>
       token(/([\p{L}_]|[0-9]+[\p{L}_])[\p{L}\p{N}_.]*(-[A-WYZa-wyz0-9_][\p{L}\p{N}_.]*)*/),
+
+    // The same for the words of an entity's attributes.
+    _er_attribute_compound_word: (_) =>
+      token(/[*\p{L}_][\p{L}\p{N}_\[\]().,*-]*(~[^~\n\r]+~+[^\s~]*)?/),
 
     // The same for flowchart node IDs, where `-x` has no meaning.
     _compound_identifier: (_) => token(/([\p{L}_]|[0-9]+[\p{L}_])[\p{L}\p{N}_]*([.-][\p{L}\p{N}_]+)*/),

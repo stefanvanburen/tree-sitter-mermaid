@@ -178,15 +178,14 @@ pie showData
         (number)))))
 
 ==================
-er diagram shorthand
+er diagram relationships
 ==================
 
 erDiagram
 title Entity Relationship
-CUSTOMER places ORDER
-ORDER contains LINE_ITEM
-CUSTOMER id email
-ORDER id created_at
+CUSTOMER ||--o{ ORDER : places
+ORDER ||--|{ LINE_ITEM : contains
+DELIVERY
 
 ---
 
@@ -200,19 +199,15 @@ ORDER id created_at
           (line_text)))
       (er_relationship_statement
         (identifier)
-        (er_relationship_label)
-        (identifier))
+        (er_relationship_operator)
+        (identifier)
+        (er_relationship_text))
       (er_relationship_statement
         (identifier)
-        (er_relationship_label)
-        (identifier))
-      (er_attribute_statement
+        (er_relationship_operator)
         (identifier)
-        (identifier)
-        (identifier))
-      (er_attribute_statement
-        (identifier)
-        (identifier)
+        (er_relationship_text))
+      (er_entity_statement
         (identifier)))))
 
 ==================
@@ -221,10 +216,9 @@ indented er diagram body
 
 erDiagram
   title Entity Relationship
-  CUSTOMER places ORDER
-  ORDER contains LINE_ITEM
-  CUSTOMER id email
-  ORDER id created_at
+  CUSTOMER ||--o{ ORDER : places
+  ORDER ||--|{ LINE_ITEM : contains
+  DELIVERY
 
 ---
 
@@ -238,21 +232,17 @@ erDiagram
           (line_text)))
       (er_relationship_statement
         (identifier)
-        (er_relationship_label)
-        (identifier))
+        (er_relationship_operator)
+        (identifier)
+        (er_relationship_text))
       (indentation)
       (er_relationship_statement
         (identifier)
-        (er_relationship_label)
-        (identifier))
-      (er_attribute_statement
+        (er_relationship_operator)
         (identifier)
-        (identifier)
-        (identifier))
+        (er_relationship_text))
       (indentation)
-      (er_attribute_statement
-        (identifier)
-        (identifier)
+      (er_entity_statement
         (identifier)))))
 
 ==================

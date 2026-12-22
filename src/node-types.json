@@ -500,7 +500,7 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -1814,32 +1814,6 @@
     }
   },
   {
-    "type": "er_attribute_statement",
-    "named": true,
-    "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "entity": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "er_diagram",
     "named": true,
     "fields": {},
@@ -1847,6 +1821,14 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "class_def_statement",
+          "named": true
+        },
+        {
+          "type": "class_statement",
+          "named": true
+        },
         {
           "type": "comment",
           "named": true
@@ -1860,7 +1842,7 @@
           "named": true
         },
         {
-          "type": "er_attribute_statement",
+          "type": "end_statement",
           "named": true
         },
         {
@@ -1872,11 +1854,27 @@
           "named": true
         },
         {
+          "type": "er_entity_statement",
+          "named": true
+        },
+        {
           "type": "er_relationship_statement",
           "named": true
         },
         {
+          "type": "flow_direction_statement",
+          "named": true
+        },
+        {
           "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "style_statement",
+          "named": true
+        },
+        {
+          "type": "subgraph_statement",
           "named": true
         }
       ]
@@ -1947,6 +1945,10 @@
         "required": true,
         "types": [
           {
+            "type": "class_literal_name",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           }
@@ -1956,6 +1958,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -1985,6 +1991,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
           }
         ]
       }
@@ -1993,6 +2003,14 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "class_annotation",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "er_entity_attribute_statement",
           "named": true
@@ -2005,9 +2023,44 @@
     }
   },
   {
-    "type": "er_relationship_label",
+    "type": "er_entity_statement",
     "named": true,
-    "fields": {}
+    "fields": {
+      "alias": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "er_entity_alias",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_annotation",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "er_relationship_statement",
@@ -2025,40 +2078,70 @@
       },
       "operator": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "er_relationship_operator",
             "named": true
-          }
-        ]
-      },
-      "relationship": {
-        "multiple": false,
-        "required": false,
-        "types": [
+          },
           {
-            "type": "er_relationship_label",
+            "type": "er_relationship_word",
             "named": true
           }
         ]
       },
       "source": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "class_annotation",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "source_cardinality": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "er_cardinality",
             "named": true
           }
         ]
       },
       "target": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "class_annotation",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "target_cardinality": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "er_cardinality",
             "named": true
           }
         ]
@@ -5692,7 +5775,7 @@
     "named": true,
     "fields": {
       "target": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -6708,6 +6791,10 @@
     "named": false
   },
   {
+    "type": "?",
+    "named": false
+  },
+  {
     "type": "@",
     "named": false
   },
@@ -7132,7 +7219,15 @@
     "named": false
   },
   {
+    "type": "er_cardinality",
+    "named": true
+  },
+  {
     "type": "er_relationship_operator",
+    "named": true
+  },
+  {
+    "type": "er_relationship_word",
     "named": true
   },
   {
@@ -7193,10 +7288,6 @@
   },
   {
     "type": "gwt",
-    "named": false
-  },
-  {
-    "type": "has",
     "named": false
   },
   {
@@ -7348,10 +7439,6 @@
     "named": false
   },
   {
-    "type": "owns",
-    "named": false
-  },
-  {
     "type": "par",
     "named": false
   },
@@ -7373,10 +7460,6 @@
   },
   {
     "type": "pipeline",
-    "named": false
-  },
-  {
-    "type": "places",
     "named": false
   },
   {
@@ -7625,10 +7708,6 @@
   },
   {
     "type": "until",
-    "named": false
-  },
-  {
-    "type": "uses",
     "named": false
   },
   {
