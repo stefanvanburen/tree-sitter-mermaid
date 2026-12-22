@@ -1,0 +1,18 @@
+sequenceDiagram
+%% <- type
+  participant A as Alice
+%% ^ keyword
+%%            ^ variable
+%%                 ^ string
+  alt ready
+%% ^ keyword
+    A->>B: Hello
+%%  ^ variable
+%%   ^ operator
+%%      ^ variable
+%%         ^ string
+  else waiting
+%% ^ keyword
+    B-->>A: Later
+  end
+%% ^ keyword

@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Idle
+%% ^ constant
+%%    ^ operator
+%%        ^ type
+  state Active {
+%% ^ keyword
+%%      ^ type
+    Idle --> Busy : start
+%%                  ^ string
+  }

@@ -10,7 +10,7 @@ Before changing behavior, read:
 
 Use `grammar.js` as the source of truth, then regenerate checked-in parser artifacts.
 
-Add or update focused corpus examples under `test/corpus/` for grammar changes, and use `examples/all-diagram-types.mmd` to sanity-check highlighting across diagram families.
+Add or update focused corpus examples under `test/corpus/` for grammar changes, check captures with assertions under `test/highlight/`, and use `examples/all-diagram-types.mmd` to sanity-check highlighting across diagram families.
 
 Run the full local validation with:
 
