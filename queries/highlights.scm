@@ -1,4 +1,4 @@
-(diagram_type) @type
+(diagram_type) @keyword
 
 (direction) @constant
 

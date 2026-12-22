@@ -6,8 +6,8 @@ Highlight captures should describe Mermaid concepts consistently across diagram 
 
 Names come from [Neovim's list](https://neovim.io/doc/user/treesitter.html#treesitter-highlight-groups), so the same queries work there.
 
-- `@type`: diagram kinds and named model types, such as classes, ER entities, and states
-- `@keyword`: Mermaid commands, relationship words, block delimiters, and reserved options
+- `@type`: named model types, such as classes, ER entities, and states
+- `@keyword`: diagram kinds, Mermaid commands, relationship words, block delimiters, and reserved options
 - `@variable`: user-defined instances or references, such as node IDs, actors, branches, and points
 - `@property`: property/config keys and member/property names
 - `@function`: callable members or callback-like names
