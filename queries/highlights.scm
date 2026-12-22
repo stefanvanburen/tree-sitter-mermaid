@@ -267,6 +267,66 @@
 (class_entity_statement
   name: (identifier) @type)
 
+(class_note_statement
+  target: (class_literal_name) @type)
+
+(class_literal_name) @type
+
+(class_generic) @type
+
+(class_array_suffix) @punctuation.bracket
+
+(class_block
+  label: (square_label
+    (label_text) @string))
+
+(class_entity_statement
+  label: (square_label
+    (label_text) @string))
+
+(class_relationship_statement
+  source_cardinality: (quoted_string) @string)
+
+(class_relationship_statement
+  target_cardinality: (quoted_string) @string)
+
+(class_relationship_statement
+  ":" @punctuation.delimiter)
+
+(class_relationship_statement
+  label: (line_text) @string)
+
+(class_stereotype
+  "<<" @punctuation.special
+  name: (identifier) @attribute
+  ">>" @punctuation.special)
+
+(class_stereotype_statement
+  class: (identifier) @type)
+
+(class_namespace
+  "namespace" @keyword
+  name: (identifier) @namespace)
+
+(class_link_statement
+  [
+    "callback"
+    "link"
+  ] @keyword
+  target: (identifier) @type)
+
+(class_link_statement
+  link_target: _ @constant)
+
+(class_css_class_statement
+  "cssClass" @keyword
+  class_name: (identifier) @type)
+
+(class_member
+  (class_visibility) @operator)
+
+(class_classifier) @operator
+
 (class_property
   visibility: (class_visibility) @operator)
 
@@ -323,8 +383,25 @@
 (gantt_date_format_statement
   format: (gantt_date_format) @string.special)
 
+(gantt_setting_statement
+  setting: _ @keyword)
+
+(gantt_setting_statement
+  day: (identifier) @constant)
+
+(gantt_setting_value) @string.special
+
 (gantt_section_statement
   name: (gantt_section_name) @namespace)
+
+(gantt_task_statement
+  [
+    ":"
+    ","
+  ] @punctuation.delimiter)
+
+(gantt_task_statement
+  "until" @keyword)
 
 (gantt_task_statement
   label: (gantt_task_label) @string)
@@ -535,6 +612,65 @@
 
 (state_declaration_statement
   name: (identifier) @type)
+
+(state_block
+  name: (identifier) @type)
+
+(state_statement
+  name: (identifier) @type)
+
+(state_statement
+  ":" @punctuation.delimiter)
+
+(state_statement
+  description: (state_transition_label) @string)
+
+(state_kind) @attribute
+
+(state_declaration_statement
+  "as" @keyword)
+
+(state_block
+  "as" @keyword)
+
+(state_note_statement
+  "as" @keyword)
+
+(state_note_statement
+  target: (identifier) @type)
+
+(state_note_statement
+  name: (identifier) @type)
+
+(state_note_statement
+  ":" @punctuation.delimiter)
+
+(state_note_block
+  target: (identifier) @type)
+
+(state_note_position) @keyword
+
+(state_note_statement
+  "of" @keyword)
+
+(state_note_block
+  "of" @keyword)
+
+(state_note_text) @string
+
+(state_note_end) @keyword
+
+(state_concurrency_statement
+  "--" @punctuation.special)
+
+(state_setting_statement
+  [
+    "scale"
+    "width"
+    "hide"
+    "empty"
+    "description"
+  ] @keyword)
 
 (state_marker) @constant
 

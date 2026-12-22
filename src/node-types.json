@@ -515,10 +515,28 @@
     "type": "class_block",
     "named": true,
     "fields": {
-      "name": {
+      "label": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "square_label",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -531,7 +549,15 @@
       "required": false,
       "types": [
         {
+          "type": "class_annotation",
+          "named": true
+        },
+        {
           "type": "class_block_member_statement",
+          "named": true
+        },
+        {
+          "type": "class_stereotype",
           "named": true
         },
         {
@@ -547,10 +573,51 @@
     "fields": {
       "member": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "class_member",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_stereotype",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_classifier",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "class_css_class_statement",
+    "named": true,
+    "fields": {
+      "class_name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "targets": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "quoted_string",
             "named": true
           }
         ]
@@ -562,7 +629,7 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -596,6 +663,14 @@
           "named": true
         },
         {
+          "type": "class_css_class_statement",
+          "named": true
+        },
+        {
+          "type": "class_def_statement",
+          "named": true
+        },
+        {
           "type": "class_diagram_header",
           "named": true
         },
@@ -604,7 +679,15 @@
           "named": true
         },
         {
+          "type": "class_link_statement",
+          "named": true
+        },
+        {
           "type": "class_member_statement",
+          "named": true
+        },
+        {
+          "type": "class_namespace",
           "named": true
         },
         {
@@ -613,6 +696,14 @@
         },
         {
           "type": "class_relationship_statement",
+          "named": true
+        },
+        {
+          "type": "class_stereotype_statement",
+          "named": true
+        },
+        {
+          "type": "click_statement",
           "named": true
         },
         {
@@ -628,7 +719,15 @@
           "named": true
         },
         {
+          "type": "flow_direction_statement",
+          "named": true
+        },
+        {
           "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "style_statement",
           "named": true
         }
       ]
@@ -654,16 +753,104 @@
     "type": "class_entity_statement",
     "named": true,
     "fields": {
-      "name": {
+      "label": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "square_label",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "class_annotation",
+          "named": true
+        },
+        {
+          "type": "class_stereotype",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_link_statement",
+    "named": true,
+    "fields": {
+      "link_target": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_blank",
+            "named": false
+          },
+          {
+            "type": "_parent",
+            "named": false
+          },
+          {
+            "type": "_self",
+            "named": false
+          },
+          {
+            "type": "_top",
+            "named": false
+          }
+        ]
+      },
+      "target": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "quoted_string",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -671,15 +858,23 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "class_member_text",
+          "named": true
+        },
         {
           "type": "class_method",
           "named": true
         },
         {
           "type": "class_property",
+          "named": true
+        },
+        {
+          "type": "class_visibility",
           "named": true
         }
       ]
@@ -690,9 +885,17 @@
     "named": true,
     "fields": {
       "class": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -715,6 +918,16 @@
     "type": "class_method",
     "named": true,
     "fields": {
+      "classifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "class_classifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -736,7 +949,7 @@
         ]
       },
       "type": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -755,6 +968,128 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "class_array_suffix",
+          "named": true
+        },
+        {
+          "type": "class_generic",
+          "named": true
+        },
+        {
+          "type": "class_member_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_namespace",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "square_label",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "class_block",
+          "named": true
+        },
+        {
+          "type": "class_css_class_statement",
+          "named": true
+        },
+        {
+          "type": "class_def_statement",
+          "named": true
+        },
+        {
+          "type": "class_entity_statement",
+          "named": true
+        },
+        {
+          "type": "class_link_statement",
+          "named": true
+        },
+        {
+          "type": "class_member_statement",
+          "named": true
+        },
+        {
+          "type": "class_namespace",
+          "named": true
+        },
+        {
+          "type": "class_note_statement",
+          "named": true
+        },
+        {
+          "type": "class_relationship_statement",
+          "named": true
+        },
+        {
+          "type": "class_stereotype_statement",
+          "named": true
+        },
+        {
+          "type": "click_statement",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "flow_direction_statement",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "style_statement",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -781,9 +1116,17 @@
     "named": true,
     "fields": {
       "target": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -818,6 +1161,11 @@
     }
   },
   {
+    "type": "class_note_text_fragment",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "class_parameter_list",
     "named": true,
     "fields": {}
@@ -826,6 +1174,16 @@
     "type": "class_property",
     "named": true,
     "fields": {
+      "classifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_classifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -837,7 +1195,7 @@
         ]
       },
       "type": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -856,12 +1214,40 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "class_array_suffix",
+          "named": true
+        },
+        {
+          "type": "class_generic",
+          "named": true
+        },
+        {
+          "type": "class_member_text",
+          "named": true
+        }
+      ]
     }
   },
   {
     "type": "class_relationship_statement",
     "named": true,
     "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "line_text",
+            "named": true
+          }
+        ]
+      },
       "operator": {
         "multiple": false,
         "required": true,
@@ -873,21 +1259,57 @@
         ]
       },
       "source": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
           }
         ]
       },
-      "target": {
+      "source_cardinality": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "target_cardinality": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
             "named": true
           }
         ]
@@ -918,6 +1340,56 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "class_stereotype",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "class_stereotype_statement",
+    "named": true,
+    "fields": {
+      "class": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "class_generic",
+            "named": true
+          },
+          {
+            "type": "class_literal_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "class_stereotype",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2101,6 +2573,10 @@
       "required": true,
       "types": [
         {
+          "type": "click_statement",
+          "named": true
+        },
+        {
           "type": "comment",
           "named": true
         },
@@ -2122,6 +2598,10 @@
         },
         {
           "type": "gantt_section_statement",
+          "named": true
+        },
+        {
+          "type": "gantt_setting_statement",
           "named": true
         },
         {
@@ -2173,6 +2653,79 @@
     }
   },
   {
+    "type": "gantt_setting_statement",
+    "named": true,
+    "fields": {
+      "day": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "setting": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "axisFormat",
+            "named": false
+          },
+          {
+            "type": "excludes",
+            "named": false
+          },
+          {
+            "type": "includes",
+            "named": false
+          },
+          {
+            "type": "inclusiveEndDates",
+            "named": false
+          },
+          {
+            "type": "tickInterval",
+            "named": false
+          },
+          {
+            "type": "todayMarker",
+            "named": false
+          },
+          {
+            "type": "topAxis",
+            "named": false
+          },
+          {
+            "type": "weekday",
+            "named": false
+          },
+          {
+            "type": "weekend",
+            "named": false
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "gantt_setting_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "gantt_setting_value",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "gantt_task_label",
     "named": true,
     "fields": {},
@@ -2180,6 +2733,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "gantt_task_label_fragment",
+          "named": true
+        },
         {
           "type": "identifier",
           "named": true
@@ -2222,7 +2779,7 @@
         ]
       },
       "id": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2242,8 +2799,8 @@
         ]
       },
       "status": {
-        "multiple": false,
-        "required": true,
+        "multiple": true,
+        "required": false,
         "types": [
           {
             "type": "gantt_task_status",
@@ -2721,6 +3278,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "label_text_fragment",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "lean_left_label",
@@ -3979,6 +4541,11 @@
     "fields": {}
   },
   {
+    "type": "sequence_as_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "sequence_autonumber_statement",
     "named": true,
     "fields": {
@@ -4603,9 +5170,144 @@
     "fields": {}
   },
   {
+    "type": "state_block",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "state_kind",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "class_def_statement",
+          "named": true
+        },
+        {
+          "type": "class_statement",
+          "named": true
+        },
+        {
+          "type": "click_statement",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "flow_direction_statement",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "state_block",
+          "named": true
+        },
+        {
+          "type": "state_concurrency_statement",
+          "named": true
+        },
+        {
+          "type": "state_declaration_statement",
+          "named": true
+        },
+        {
+          "type": "state_note_block",
+          "named": true
+        },
+        {
+          "type": "state_note_statement",
+          "named": true
+        },
+        {
+          "type": "state_setting_statement",
+          "named": true
+        },
+        {
+          "type": "state_statement",
+          "named": true
+        },
+        {
+          "type": "state_transition_statement",
+          "named": true
+        },
+        {
+          "type": "style_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "state_concurrency_statement",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "state_declaration_statement",
     "named": true,
     "fields": {
+      "description": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "state_kind",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -4635,6 +5337,10 @@
           "named": true
         },
         {
+          "type": "click_statement",
+          "named": true
+        },
+        {
           "type": "comment",
           "named": true
         },
@@ -4655,6 +5361,14 @@
           "named": true
         },
         {
+          "type": "state_block",
+          "named": true
+        },
+        {
+          "type": "state_concurrency_statement",
+          "named": true
+        },
+        {
           "type": "state_declaration_statement",
           "named": true
         },
@@ -4663,7 +5377,27 @@
           "named": true
         },
         {
+          "type": "state_note_block",
+          "named": true
+        },
+        {
+          "type": "state_note_statement",
+          "named": true
+        },
+        {
+          "type": "state_setting_statement",
+          "named": true
+        },
+        {
+          "type": "state_statement",
+          "named": true
+        },
+        {
           "type": "state_transition_statement",
+          "named": true
+        },
+        {
+          "type": "style_statement",
           "named": true
         }
       ]
@@ -4679,6 +5413,166 @@
         "types": [
           {
             "type": "diagram_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "state_kind",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "state_note_block",
+    "named": true,
+    "fields": {
+      "position": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "state_note_position",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "state_note_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "state_note_end",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "state_note_position",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "state_note_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "position": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "state_note_position",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
+            "named": true
+          },
+          {
+            "type": "state_note_text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "state_note_text",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "state_setting_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "number",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "state_statement",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "state_transition_label",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "class_annotation",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "state_marker",
             "named": true
           }
         ]
@@ -4715,9 +5609,13 @@
         ]
       },
       "source": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_annotation",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -4729,9 +5627,13 @@
         ]
       },
       "target": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class_annotation",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -5598,6 +6500,10 @@
     "named": false
   },
   {
+    "type": "$",
+    "named": false
+  },
+  {
     "type": "&",
     "named": false
   },
@@ -5638,6 +6544,10 @@
     "named": false
   },
   {
+    "type": "*",
+    "named": false
+  },
+  {
     "type": "+",
     "named": false
   },
@@ -5651,6 +6561,10 @@
   },
   {
     "type": "-)",
+    "named": false
+  },
+  {
+    "type": "--",
     "named": false
   },
   {
@@ -5762,6 +6676,10 @@
     "named": false
   },
   {
+    "type": "<<",
+    "named": false
+  },
+  {
     "type": "<<-->>",
     "named": false
   },
@@ -5770,7 +6688,23 @@
     "named": false
   },
   {
+    "type": "<<choice>>",
+    "named": false
+  },
+  {
+    "type": "<<fork>>",
+    "named": false
+  },
+  {
+    "type": "<<join>>",
+    "named": false
+  },
+  {
     "type": ">",
+    "named": false
+  },
+  {
+    "type": ">>",
     "named": false
   },
   {
@@ -5847,6 +6781,18 @@
   },
   {
     "type": "[[",
+    "named": false
+  },
+  {
+    "type": "[[choice]]",
+    "named": false
+  },
+  {
+    "type": "[[fork]]",
+    "named": false
+  },
+  {
+    "type": "[[join]]",
     "named": false
   },
   {
@@ -5970,7 +6916,15 @@
     "named": true
   },
   {
+    "type": "as",
+    "named": false
+  },
+  {
     "type": "axis",
+    "named": false
+  },
+  {
+    "type": "axisFormat",
     "named": false
   },
   {
@@ -5991,6 +6945,10 @@
   },
   {
     "type": "call",
+    "named": false
+  },
+  {
+    "type": "callback",
     "named": false
   },
   {
@@ -6018,7 +6976,19 @@
     "named": false
   },
   {
-    "type": "class_note_text_fragment",
+    "type": "class_array_suffix",
+    "named": true
+  },
+  {
+    "type": "class_generic",
+    "named": true
+  },
+  {
+    "type": "class_literal_name",
+    "named": true
+  },
+  {
+    "type": "class_member_text",
     "named": true
   },
   {
@@ -6078,6 +7048,10 @@
     "named": false
   },
   {
+    "type": "cssClass",
+    "named": false
+  },
+  {
     "type": "curve",
     "named": false
   },
@@ -6103,6 +7077,10 @@
   },
   {
     "type": "derives",
+    "named": false
+  },
+  {
+    "type": "description",
     "named": false
   },
   {
@@ -6142,6 +7120,10 @@
     "named": false
   },
   {
+    "type": "empty",
+    "named": false
+  },
+  {
     "type": "end",
     "named": false
   },
@@ -6159,6 +7141,10 @@
   },
   {
     "type": "evolve",
+    "named": false
+  },
+  {
+    "type": "excludes",
     "named": false
   },
   {
@@ -6194,6 +7180,10 @@
     "named": true
   },
   {
+    "type": "gantt_task_label_fragment",
+    "named": true
+  },
+  {
     "type": "graticule",
     "named": false
   },
@@ -6207,6 +7197,10 @@
   },
   {
     "type": "has",
+    "named": false
+  },
+  {
+    "type": "hide",
     "named": false
   },
   {
@@ -6238,6 +7232,10 @@
     "named": false
   },
   {
+    "type": "inclusiveEndDates",
+    "named": false
+  },
+  {
     "type": "indentation",
     "named": true
   },
@@ -6260,10 +7258,6 @@
   {
     "type": "label",
     "named": false
-  },
-  {
-    "type": "label_text_fragment",
-    "named": true
   },
   {
     "type": "left",
@@ -6326,12 +7320,20 @@
     "named": false
   },
   {
+    "type": "namespace",
+    "named": false
+  },
+  {
     "type": "note",
     "named": false
   },
   {
     "type": "number",
     "named": true
+  },
+  {
+    "type": "of",
+    "named": false
   },
   {
     "type": "opt",
@@ -6454,12 +7456,12 @@
     "named": false
   },
   {
-    "type": "section",
+    "type": "scale",
     "named": false
   },
   {
-    "type": "sequence_as_keyword",
-    "named": true
+    "type": "section",
+    "named": false
   },
   {
     "type": "sequence_autonumber_keyword",
@@ -6530,6 +7532,10 @@
     "named": true
   },
   {
+    "type": "state_note_end",
+    "named": true
+  },
+  {
     "type": "style",
     "named": false
   },
@@ -6562,6 +7568,10 @@
     "named": false
   },
   {
+    "type": "tickInterval",
+    "named": false
+  },
+  {
     "type": "ticks",
     "named": false
   },
@@ -6579,6 +7589,14 @@
   },
   {
     "type": "title",
+    "named": false
+  },
+  {
+    "type": "todayMarker",
+    "named": false
+  },
+  {
+    "type": "topAxis",
     "named": false
   },
   {
@@ -6606,6 +7624,10 @@
     "named": true
   },
   {
+    "type": "until",
+    "named": false
+  },
+  {
     "type": "uses",
     "named": false
   },
@@ -6622,7 +7644,23 @@
     "named": false
   },
   {
+    "type": "vert",
+    "named": false
+  },
+  {
     "type": "vertical",
+    "named": false
+  },
+  {
+    "type": "weekday",
+    "named": false
+  },
+  {
+    "type": "weekend",
+    "named": false
+  },
+  {
+    "type": "width",
     "named": false
   },
   {

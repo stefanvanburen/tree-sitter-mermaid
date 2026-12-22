@@ -1,0 +1,264 @@
+==================
+class declarations and namespaces
+==================
+
+classDiagram
+    direction LR
+    class Animal["Animal (any)"]:::live
+    class `Car Class`
+    class Shape <<interface>>
+    class Square~Shape~{
+        <<final>>
+        %% members
+        -id : int
+        List~int~ position
+        +setPoints(List~int~ points) void
+        +getPoints()* Map~K, V~
+        +count()$
+    }
+    namespace Company.Backend["Back end"] {
+        class Service
+        namespace Auth {
+            class Token {
+                +value
+            }
+        }
+    }
+    classDef live,dead fill:#f9f
+    style Animal fill:#f9f
+    cssClass "Shape,Square" live
+    link Shape "https://example.com" "tooltip" _blank
+    callback Shape "onClick"
+
+---
+
+(source_file
+  (diagram
+    (class_diagram
+      (class_diagram_header
+        (diagram_type))
+      (indentation)
+      (flow_direction_statement
+        (direction))
+      (class_entity_statement
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment)))
+        (class_annotation
+          (identifier)))
+      (class_entity_statement
+        (class_literal_name))
+      (class_entity_statement
+        (identifier)
+        (class_stereotype
+          (identifier)))
+      (class_block
+        (identifier)
+        (class_generic)
+        (class_block_member_statement
+          (class_stereotype
+            (identifier)))
+        (comment)
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (class_visibility)
+              (identifier)
+              (identifier))))
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (identifier)
+              (class_generic)
+              (identifier))))
+        (class_block_member_statement
+          (class_member
+            (class_method
+              (class_visibility)
+              (identifier)
+              (class_parameter_list)
+              (identifier))))
+        (class_block_member_statement
+          (class_member
+            (class_method
+              (class_visibility)
+              (identifier)
+              (class_parameter_list)
+              (class_classifier)
+              (identifier)
+              (class_generic))))
+        (class_block_member_statement
+          (class_member
+            (class_method
+              (class_visibility)
+              (identifier)
+              (class_parameter_list)
+              (class_classifier)))))
+      (indentation)
+      (class_namespace
+        (identifier)
+        (square_label
+          (label_text
+            (label_text_fragment)))
+        (indentation)
+        (class_entity_statement
+          (identifier))
+        (indentation)
+        (class_namespace
+          (identifier)
+          (indentation)
+          (class_block
+            (identifier)
+            (class_block_member_statement
+              (class_member
+                (class_property
+                  (class_visibility)
+                  (identifier)))))
+          (indentation))
+        (indentation))
+      (class_def_statement
+        (identifier)
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))))
+      (style_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))))
+      (class_css_class_statement
+        (quoted_string)
+        (identifier))
+      (indentation)
+      (class_link_statement
+        (identifier)
+        (quoted_string)
+        (quoted_string))
+      (class_link_statement
+        (identifier)
+        (quoted_string)))))
+
+==================
+class relationships
+==================
+
+classDiagram
+    Animal <|--|> Zebra
+    Order "1" *-- "0..*" Line : has
+    Square~Shape~ ..|> Shape
+    bar ()-- foo
+    A --o B
+    Order : +total() Money
+
+---
+
+(source_file
+  (diagram
+    (class_diagram
+      (class_diagram_header
+        (diagram_type))
+      (indentation)
+      (class_relationship_statement
+        (identifier)
+        (class_relationship_operator)
+        (identifier))
+      (indentation)
+      (class_relationship_statement
+        (identifier)
+        (quoted_string)
+        (class_relationship_operator)
+        (quoted_string)
+        (identifier)
+        (line_text))
+      (indentation)
+      (class_relationship_statement
+        (identifier)
+        (class_generic)
+        (class_relationship_operator)
+        (identifier))
+      (class_relationship_statement
+        (identifier)
+        (class_relationship_operator)
+        (identifier))
+      (indentation)
+      (class_relationship_statement
+        (identifier)
+        (class_relationship_operator)
+        (identifier))
+      (indentation)
+      (class_member_statement
+        (identifier)
+        (class_member
+          (class_method
+            (class_visibility)
+            (identifier)
+            (class_parameter_list)
+            (identifier)))))))
+
+==================
+class members with other text
+==================
+
+classDiagram
+    class A {
+        +foo?: string
+        +onClick: () => void
+        +Optional<String> x
+        +foo(cb: (x) => y) void
+        +*bar() int
+        unsigned long n
+        --
+    }
+
+---
+
+(source_file
+  (diagram
+    (class_diagram
+      (class_diagram_header
+        (diagram_type))
+      (class_block
+        (identifier)
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (class_visibility)
+              (identifier)
+              (class_member_text))))
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (class_visibility)
+              (identifier)
+              (class_member_text))))
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (class_visibility)
+              (identifier)
+              (class_member_text))))
+        (class_block_member_statement
+          (class_member
+            (class_method
+              (class_visibility)
+              (identifier)
+              (class_parameter_list)
+              (class_member_text))))
+        (class_block_member_statement
+          (class_member
+            (class_visibility)
+            (class_member_text)))
+        (class_block_member_statement
+          (class_member
+            (class_property
+              (identifier)
+              (identifier)
+              (class_member_text))))
+        (class_block_member_statement
+          (class_member
+            (class_visibility)
+            (class_member_text)))))))

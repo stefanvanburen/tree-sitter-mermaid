@@ -1,0 +1,115 @@
+==================
+state declarations and blocks
+==================
+
+stateDiagram-v2
+    state "Under review" as Review
+    state fork_state <<fork>>
+    state Active {
+        direction LR
+        [*] --> Idle
+        --
+        state Inner {
+            Idle
+        }
+    }
+    Idle:::calm --> Active:::busy : go
+    Idle : Waiting for work
+    style Idle fill:#f00
+    scale 350 width
+    hide empty description
+
+---
+
+(source_file
+  (diagram
+    (state_diagram
+      (state_diagram_header
+        (diagram_type))
+      (state_declaration_statement
+        (quoted_string)
+        (identifier))
+      (state_declaration_statement
+        (identifier)
+        (state_kind))
+      (state_block
+        (identifier)
+        (indentation)
+        (flow_direction_statement
+          (direction))
+        (indentation)
+        (state_transition_statement
+          (state_marker)
+          (state_arrow)
+          (identifier))
+        (indentation)
+        (state_concurrency_statement)
+        (indentation)
+        (state_block
+          (identifier)
+          (indentation)
+          (state_statement
+            (identifier))
+          (indentation))
+        (indentation))
+      (indentation)
+      (state_transition_statement
+        (identifier)
+        (class_annotation
+          (identifier))
+        (state_arrow)
+        (identifier)
+        (class_annotation
+          (identifier))
+        (state_transition_label))
+      (indentation)
+      (state_statement
+        (identifier)
+        (state_transition_label))
+      (style_statement
+        (identifier)
+        (style_list
+          (style_property
+            (style_property_name)
+            (style_value))))
+      (state_setting_statement
+        (number))
+      (indentation)
+      (state_setting_statement))))
+
+==================
+state notes
+==================
+
+stateDiagram-v2
+    note left of Idle : short
+    note right of Active
+        several lines; of text
+        ending here
+    end note
+    note "floating" as N1
+
+---
+
+(source_file
+  (diagram
+    (state_diagram
+      (state_diagram_header
+        (diagram_type))
+      (indentation)
+      (state_note_statement
+        (state_note_position)
+        (identifier)
+        (state_note_text))
+      (indentation)
+      (state_note_block
+        (state_note_position)
+        (identifier)
+        (state_note_text)
+        (state_note_text)
+        (state_note_text)
+        (state_note_end))
+      (indentation)
+      (state_note_statement
+        (quoted_string)
+        (identifier)))))

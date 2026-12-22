@@ -44,6 +44,14 @@ const diagramDefinitions = [
         $.class_member_statement,
         $.class_block,
         $.class_entity_statement,
+        $.class_stereotype_statement,
+        $.class_namespace,
+        $.class_link_statement,
+        $.class_css_class_statement,
+        $.flow_direction_statement,
+        $.class_def_statement,
+        $.style_statement,
+        $.click_statement,
       ),
     ],
   },
@@ -77,8 +85,10 @@ const diagramDefinitions = [
     statements: ($) => [
       choice(
         $.gantt_date_format_statement,
+        $.gantt_setting_statement,
         $.gantt_section_statement,
         $.gantt_task_statement,
+        $.click_statement,
       ),
     ],
   },
@@ -176,8 +186,16 @@ const diagramDefinitions = [
         $.flow_direction_statement,
         $.class_def_statement,
         $.class_statement,
+        $.style_statement,
+        $.click_statement,
         $.state_declaration_statement,
+        $.state_block,
+        $.state_statement,
         $.state_transition_statement,
+        $.state_note_statement,
+        $.state_note_block,
+        $.state_concurrency_statement,
+        $.state_setting_statement,
       ),
     ],
   },
@@ -315,7 +333,7 @@ module.exports = grammar({
   conflicts: ($) => [
     [$.event_modeling_statement, $.wardley_keyword_statement],
     [$.standalone_flow_node, $.flow_node],
-    [$.unknown_statement, $._flow_node_id],
+    [$.unknown_statement, $._node_id],
   ],
 
   rules: {
@@ -396,7 +414,7 @@ module.exports = grammar({
         'accDescr',
         choice(
           seq(':', optional(field('text', alias($._line_remainder, $.line_text)))),
-          field('block', $.brace_text),
+          field('block', alias($._multiline_brace_text, $.brace_text)),
         ),
       ),
 
@@ -547,17 +565,71 @@ module.exports = grammar({
 
     sequence_message_text_fragment: (_) => token(prec(PREC.remainder, /([^<\n\r;#]|#(\w+;)?)+|</)),
 
-    state_declaration_statement: ($) =>
-      keywordStatement($, 'state', field('name', $.identifier)),
+    state_declaration_statement: ($) => terminated($, $._state_declaration),
+
+    state_block: ($) =>
+      seq($._state_declaration, '{', repeat($._state_diagram_item), optional($.indentation), '}', $._terminator),
+
+    _state_declaration: ($) =>
+      seq(
+        'state',
+        optional(seq(field('description', $.quoted_string), 'as')),
+        field('name', $._node_id),
+        optional(field('kind', $.state_kind)),
+      ),
+
+    state_kind: (_) => choice('<<choice>>', '<<fork>>', '<<join>>', '[[choice]]', '[[fork]]', '[[join]]'),
+
+    // A state on its own line, with an optional description.
+    state_statement: ($) =>
+      terminated($,
+        field('name', $._state_reference),
+        optional(seq(':', field('description', optional($.state_transition_label)))),
+      ),
+
+    _state_reference: ($) => seq(choice($.state_marker, $._node_id), optional($.class_annotation)),
 
     state_transition_statement: ($) =>
       seq(
-        field('source', choice($.state_marker, $.identifier)),
+        field('source', $._state_reference),
         field('arrow', $.state_arrow),
-        field('target', choice($.state_marker, $.identifier)),
+        field('target', $._state_reference),
         optional(seq(':', field('label', optional($.state_transition_label)))),
         $._terminator,
       ),
+
+    state_note_statement: ($) =>
+      terminated($,
+        'note',
+        choice(
+          seq($._state_note_position, ':', field('text', optional($.state_note_text))),
+          seq(field('text', $.quoted_string), 'as', field('name', $._node_id)),
+        ),
+      ),
+
+    state_note_block: ($) =>
+      seq(
+        'note',
+        $._state_note_position,
+        $._terminator,
+        repeat(choice(field('text', $.state_note_text), $._terminator)),
+        $.state_note_end,
+        $._terminator,
+      ),
+
+    _state_note_position: ($) =>
+      seq(field('position', $.state_note_position), 'of', field('target', $._node_id)),
+
+    state_note_position: (_) => choice('left', 'right'),
+
+    state_note_text: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;][^\n\r;]*/)),
+
+    state_note_end: (_) => token(/end[ \t]+note/),
+
+    state_concurrency_statement: ($) => terminated($, '--'),
+
+    state_setting_statement: ($) =>
+      terminated($, choice(seq('scale', $.number, 'width'), seq('hide', 'empty', 'description'))),
 
     state_marker: (_) => token('[*]'),
 
@@ -581,6 +653,7 @@ module.exports = grammar({
       seq(
         'classDef',
         field('name', $.identifier),
+        repeat(seq(',', field('name', $.identifier))),
         optional($.style_list),
         $._terminator,
       ),
@@ -613,7 +686,7 @@ module.exports = grammar({
     click_statement: ($) =>
       seq(
         'click',
-        field('target', $.identifier),
+        field('target', $._node_id),
         optional(choice($.href_action, $.call_action, field('callback', $.identifier), $.quoted_string)),
         optional($.quoted_string),
         optional(field('link_target', choice('_self', '_blank', '_parent', '_top'))),
@@ -648,9 +721,9 @@ module.exports = grammar({
     _bare_flow_node_statement: ($) =>
       prec(PREC.flow_statement, seq(alias($._bare_flow_node, $.standalone_flow_node), $._terminator)),
 
-    _bare_flow_node: ($) => field('id', $._flow_node_id),
+    _bare_flow_node: ($) => field('id', $._node_id),
 
-    _flow_node_id: ($) =>
+    _node_id: ($) =>
       choice(
         $.identifier,
         alias($._sequence_actor_word, $.identifier),
@@ -660,7 +733,7 @@ module.exports = grammar({
 
     standalone_flow_node: ($) =>
       seq(
-        field('id', $._flow_node_id),
+        field('id', $._node_id),
         choice(
           field('shape', $.flow_shape),
           $.shape_data,
@@ -671,7 +744,7 @@ module.exports = grammar({
 
     flow_node: ($) =>
       seq(
-        field('id', $._flow_node_id),
+        field('id', $._node_id),
         optional(field('shape', $.flow_shape)),
         optional($.shape_data),
         optional($.class_annotation),
@@ -840,7 +913,7 @@ module.exports = grammar({
     class_note_statement: ($) =>
       seq(
         'note',
-        optional(seq('for', field('target', $.identifier))),
+        optional(seq('for', field('target', $._class_name))),
         field('text', $.class_note_text),
         $._terminator,
       ),
@@ -849,22 +922,33 @@ module.exports = grammar({
 
     class_note_label: ($) => repeat1(choice($.html_tag, $.class_note_text_fragment)),
 
-    class_note_text_fragment: (_) => token(prec(PREC.remainder, /[^<"\n\r;]+|</)),
+    class_note_text_fragment: (_) => token(prec(PREC.remainder, /[^<"]+|</)),
 
     class_relationship_statement: ($) =>
       seq(
-        field('source', $.identifier),
+        field('source', $._class_name),
+        optional(field('source_cardinality', $.quoted_string)),
         field('operator', $.class_relationship_operator),
-        field('target', $.identifier),
-        optional(seq(':', field('label', $._line_remainder))),
+        optional(field('target_cardinality', $.quoted_string)),
+        field('target', $._class_name),
+        optional(seq(':', field('label', alias($._line_remainder, $.line_text)))),
         $._terminator,
       ),
 
-    class_relationship_operator: (_) => token(/<\|--|<\|\.\.|\*--|o--|-->|<--|--|\.\./),
+    class_relationship_operator: (_) =>
+      token(/(<\|?|\|>|>|\*|o|\(\))?(--|\.\.)(\|>|<\|?|>|\*|o|\(\))?/),
+
+    // A name can carry type parameters, as in `Map~K, V~`.
+    _class_name: ($) =>
+      seq(choice($._node_id, $.class_literal_name), optional($.class_generic)),
+
+    class_literal_name: (_) => token(/`[^`\n\r]+`/),
+
+    class_generic: (_) => token(/~([^~\s<>{}()|*:-]|,[ \t]*|~[^~\s<>{}()|*:-]+~)+~/),
 
     class_member_statement: ($) =>
       seq(
-        field('class', $.identifier),
+        field('class', $._class_name),
         ':',
         field('member', $.class_member),
         $._terminator,
@@ -872,41 +956,103 @@ module.exports = grammar({
 
     class_block: ($) =>
       seq(
-        'class',
-        field('name', $.identifier),
+        $._class_declaration,
         '{',
-        $._terminator,
         repeat(choice($.class_block_member_statement, $.comment, $._terminator)),
         '}',
         $._terminator,
       ),
 
-    class_block_member_statement: ($) => terminated($, field('member', $.class_member)),
+    _class_declaration: ($) =>
+      seq(
+        'class',
+        field('name', $._class_name),
+        optional(field('label', $.square_label)),
+        optional($.class_annotation),
+        optional($.class_stereotype),
+      ),
 
+    class_stereotype: ($) => seq('<<', field('name', $._node_id), '>>'),
+
+    class_stereotype_statement: ($) =>
+      terminated($, $.class_stereotype, field('class', $._class_name)),
+
+    class_block_member_statement: ($) =>
+      terminated($, choice($.class_stereotype, field('member', $.class_member))),
+
+    // Mermaid accepts any text as a member, so whatever follows the parts known
+    // here is kept as `class_member_text`.
     class_member: ($) =>
-      choice($.class_property, $.class_method),
+      choice(
+        $.class_property,
+        $.class_method,
+        seq(optional($.class_visibility), alias($._class_member_symbols, $.class_member_text)),
+      ),
 
     class_property: ($) =>
       seq(
         optional(field('visibility', $.class_visibility)),
-        optional(field('type', $.identifier)),
+        optional($._class_type),
         field('name', $.identifier),
+        optional(field('classifier', $.class_classifier)),
+        optional(choice(seq(':', optional($._class_type), optional($.class_member_text)), $.class_member_text)),
       ),
 
     class_method: ($) =>
       seq(
         optional(field('visibility', $.class_visibility)),
-        optional(field('type', $.identifier)),
+        optional($._class_type),
         field('name', $.identifier),
         field('parameters', $.class_parameter_list),
+        optional(field('classifier', $.class_classifier)),
+        optional(seq(optional(':'), $._class_type)),
+        optional(field('classifier', $.class_classifier)),
+        optional($.class_member_text),
       ),
+
+    class_member_text: (_) => token(prec(PREC.remainder, /[^\s{}][^\n\r{}]*/)),
+
+    // The same at the start of a member, where a word is a type or a name.
+    _class_member_symbols: (_) => token(prec(PREC.remainder, /[^\s{}A-Za-z0-9_][^\n\r{}]*/)),
+
+    _class_type: ($) =>
+      seq(field('type', $.identifier), optional($.class_generic), optional($.class_array_suffix)),
+
+    class_array_suffix: (_) => token(/(\[\])+/),
+
+    // `*` marks a member as abstract, and `$` as static.
+    class_classifier: (_) => choice('*', '$'),
 
     class_visibility: (_) => choice('+', '-', '#', '~'),
 
     class_parameter_list: ($) => seq('(', optional(token(/[^)\n\r]*/)), ')'),
 
     class_entity_statement: ($) =>
-      terminated($, optional('class'), field('name', $.identifier)),
+      terminated($, choice($._class_declaration, field('name', $._class_name))),
+
+    class_namespace: ($) =>
+      seq(
+        'namespace',
+        field('name', choice($._node_id, $.class_literal_name)),
+        optional(field('label', $.square_label)),
+        '{',
+        repeat($._class_diagram_item),
+        optional($.indentation),
+        '}',
+        $._terminator,
+      ),
+
+    class_link_statement: ($) =>
+      terminated($,
+        choice('callback', 'link'),
+        field('target', $._class_name),
+        $.quoted_string,
+        optional($.quoted_string),
+        optional(field('link_target', choice('_self', '_blank', '_parent', '_top'))),
+      ),
+
+    class_css_class_statement: ($) =>
+      terminated($, 'cssClass', field('targets', $.quoted_string), field('class_name', $.identifier)),
 
     cynefin_statement: ($) =>
       choice(
@@ -988,28 +1134,52 @@ module.exports = grammar({
     gantt_date_format_statement: ($) =>
       keywordStatement($, 'dateFormat', field('format', $.gantt_date_format)),
 
-    gantt_date_format: (_) => token(/[A-Za-z0-9_:/.-]+/),
+    gantt_date_format: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;#][^\n\r;#]*/)),
 
     gantt_section_statement: ($) => keywordNameStatement($, 'section', $.gantt_section_name),
 
     gantt_section_name: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;][^\n\r;]*/)),
 
-    gantt_task_statement: ($) =>
-      seq(
-        field('label', $.gantt_task_label),
-        field('status', $.gantt_task_status),
-        optional(field('id', $.identifier)),
-        repeat(choice(field('date', $.gantt_date), field('duration', $.gantt_duration), seq('after', field('dependency', $.identifier)))),
-        $._terminator,
+    gantt_setting_statement: ($) =>
+      terminated($,
+        choice(
+          seq(
+            field('setting', choice('axisFormat', 'tickInterval', 'includes', 'excludes', 'todayMarker')),
+            field('value', $.gantt_setting_value),
+          ),
+          seq(field('setting', choice('weekday', 'weekend')), field('day', $.identifier)),
+          field('setting', choice('inclusiveEndDates', 'topAxis')),
+        ),
       ),
 
-    gantt_task_label: ($) => repeat1($.identifier),
+    gantt_setting_value: (_) => token(prec(PREC.remainder, /[^ \t\f\n\r;][^\n\r;]*/)),
 
-    gantt_task_status: (_) => choice('active', 'crit', 'done', 'milestone'),
+    gantt_task_statement: ($) =>
+      terminated($,
+        field('label', $.gantt_task_label),
+        ':',
+        optional($._gantt_task_item),
+        repeat(seq(',', optional($._gantt_task_item))),
+      ),
 
-    gantt_date: (_) => token(/[0-9]{4}-[0-9]{2}-[0-9]{2}/),
+    _gantt_task_item: ($) =>
+      choice(
+        field('status', $.gantt_task_status),
+        field('id', $._node_id),
+        field('date', $.gantt_date),
+        field('duration', $.gantt_duration),
+        seq(choice('after', 'until'), repeat1(field('dependency', $._node_id))),
+      ),
 
-    gantt_duration: (_) => token(/[0-9]+[dhms]/),
+    gantt_task_label: ($) => repeat1(choice($._node_id, $.gantt_task_label_fragment)),
+
+    gantt_task_label_fragment: (_) => token(prec(PREC.remainder, /[^\s:;#A-Za-z0-9_][^\s:;#]*/)),
+
+    gantt_task_status: (_) => choice('active', 'crit', 'done', 'milestone', 'vert'),
+
+    gantt_date: (_) => token(/[0-9]+([-\/:.][0-9]+)+([ T][0-9]+(:[0-9]+)+)?/),
+
+    gantt_duration: (_) => token(/[0-9]+(\.[0-9]+)?(ms|[smhdwMy])/),
 
     git_graph_statement: ($) =>
       choice(
@@ -1355,6 +1525,8 @@ module.exports = grammar({
     argument_list: ($) => seq('(', optional(token(/[^)\n\r]*/)), ')'),
 
     brace_text: ($) => seq('{', optional(token(/[^}\n\r]*/)), '}'),
+
+    _multiline_brace_text: (_) => seq('{', optional(token(/[^}]+/)), '}'),
 
     quoted_string: (_) => token(choice(seq('"', /([^"\\]|\\.)*/, '"'), seq("'", /([^'\\]|\\.)*/, "'"))),
 

@@ -1,0 +1,93 @@
+==================
+gantt settings
+==================
+
+gantt
+    dateFormat YYYY-MM-DD HH:mm
+    axisFormat %Y-%m
+    tickInterval 1week
+    excludes weekends, 2024-01-01
+    todayMarker stroke-width:5px,stroke:#0f0
+    weekday monday
+    inclusiveEndDates
+
+---
+
+(source_file
+  (diagram
+    (gantt_diagram
+      (gantt_diagram_header
+        (diagram_type))
+      (indentation)
+      (gantt_date_format_statement
+        (gantt_date_format))
+      (gantt_setting_statement
+        (gantt_setting_value))
+      (gantt_setting_statement
+        (gantt_setting_value))
+      (indentation)
+      (gantt_setting_statement
+        (gantt_setting_value))
+      (gantt_setting_statement
+        (gantt_setting_value))
+      (gantt_setting_statement
+        (identifier))
+      (gantt_setting_statement))))
+
+==================
+gantt task fields
+==================
+
+gantt
+    dateFormat HH:mm
+    Start (now) : milestone, m1, 17:49, 2m
+    Design, build : crit, id-1, after m1 m2, until m3
+    Résumé : 1.5d
+    71 : 0, 71
+    click m1 href "https://example.com"
+
+---
+
+(source_file
+  (diagram
+    (gantt_diagram
+      (gantt_diagram_header
+        (diagram_type))
+      (indentation)
+      (gantt_date_format_statement
+        (gantt_date_format))
+      (indentation)
+      (gantt_task_statement
+        (gantt_task_label
+          (identifier)
+          (gantt_task_label_fragment))
+        (gantt_task_status)
+        (identifier)
+        (gantt_date)
+        (gantt_duration))
+      (indentation)
+      (gantt_task_statement
+        (gantt_task_label
+          (identifier)
+          (gantt_task_label_fragment)
+          (identifier))
+        (gantt_task_status)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier))
+      (indentation)
+      (gantt_task_statement
+        (gantt_task_label
+          (identifier))
+        (gantt_duration))
+      (indentation)
+      (gantt_task_statement
+        (gantt_task_label
+          (identifier))
+        (identifier)
+        (identifier))
+      (click_statement
+        (identifier)
+        (href_action
+          (quoted_string))))))
