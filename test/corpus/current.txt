@@ -936,3 +936,69 @@ end
         (sequence_message_text
           (sequence_message_text_fragment)))
       (end_statement))))
+
+==================
+indented comments
+==================
+
+flowchart TD
+    A --> B
+    %% a comment
+    B --> C
+sequenceDiagram
+    A->>B: hi
+    %% another
+    B->>A: hi
+
+---
+
+(source_file
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (indentation)
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier))))
+      (indentation)
+      (comment)
+      (indentation)
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier))))))
+  (diagram
+    (sequence_diagram
+      (sequence_diagram_header
+        (diagram_type))
+      (indentation)
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (indentation)
+      (comment)
+      (indentation)
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment))))))

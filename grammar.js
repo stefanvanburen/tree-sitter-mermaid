@@ -266,7 +266,7 @@ const diagramItem = ($, definition) => {
 
   return choice(
     $.directive,
-    $.comment,
+    bodyItem($, $.comment),
     bodyItem($, $.common_statement),
     ...bodyRules,
     $._terminator,
@@ -321,7 +321,7 @@ module.exports = grammar({
       choice(
         $.frontmatter,
         $.directive,
-        $.comment,
+        bodyItem($, $.comment),
         $.diagram,
         bodyItem($, $.common_statement),
         ...topLevelStatementRules($),
