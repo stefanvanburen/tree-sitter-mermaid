@@ -62,3 +62,26 @@ jobs:
         run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
       - name: Check queries
         run: ./ts_query_ls check -f queries/
+
+  docs:
+    name: Parse Mermaid docs
+    runs-on: ubuntu-latest
+    env:
+      MERMAID_SHA: 2086904e76c692331e34a45d7cc3bc30860d040e # 12.3.0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Checkout mermaid
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: mermaid-js/mermaid
+          ref: ${{ env.MERMAID_SHA }}
+          path: mermaid
+          sparse-checkout: packages/mermaid/src/docs
+          persist-credentials: false
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
+      - name: Check docs
+        run: python3 scripts/check-docs.py mermaid/packages/mermaid/src/docs
